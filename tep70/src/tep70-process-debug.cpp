@@ -1,4 +1,5 @@
 #include    "tep70.h"
+#include    "tep70-controls.h"
 
 //------------------------------------------------------------------------------
 //
@@ -10,7 +11,7 @@ void TEP70::debugPrint(const simulator_time_t& t, const double& dt)
 
     DebugMsg = "";
 
-    DebugMsg += QString("%1 CAB 1|").arg(cabine_switcher->isCabine1() ? ">>" : "  ");
+    DebugMsg += QString("%1 CAB 1|").arg(checkActiveCabine() == CAB1 ? ">>" : "  ");
     if (brake_lock[CAB1]->isStateOn())
     {
         DebugMsg += QString("367comb:%1|395:%2|pER%3|254:%4%|")
@@ -134,7 +135,7 @@ void TEP70::debugPrint(const simulator_time_t& t, const double& dt)
                     .arg(hose_bc_bwd->isLinked() ? "/" : " ");
 
     DebugMsg += QString("\n");
-    DebugMsg += QString("%1 CAB 2|").arg(cabine_switcher->isCabine2() ? ">>" : "  ");
+    DebugMsg += QString("%1 CAB 2|").arg(checkActiveCabine() == CAB2 ? ">>" : "  ");
     if (brake_lock[CAB2]->isStateOn())
     {
         DebugMsg += QString("367comb:%1|395:%2|pER%3|254:%4%|")
@@ -214,4 +215,22 @@ void TEP70::debugPrint(const simulator_time_t& t, const double& dt)
 
         DebugMsg += auto_mode;
     }
+
+    DebugMsg += QString("\nFan1:%1 rpm|M1:%2 Nm|γ:%3|Fan2:%4 rpm|M2:%5 Nm|γ:%6|Штора ВВК:%7|Блокировка ВВК:%8|Провод 819:%9|КП1-КП6:%10|КВГ:%11|КВВ:%12")
+                    .arg(fan_hot_aero->getFanOmega() * 30.0 / Physics::PI, 5, 'f', 1)
+                    .arg(fan_hot->getDriveTorque(), 5, 'f', 1)
+                    .arg(fan_hot->getY(0), 5, 'f', 3)
+                    .arg(fan_cold_aero->getFanOmega() * 30.0 / Physics::PI, 5, 'f', 1)
+                    .arg(fan_cold->getDriveTorque(), 5, 'f', 1)
+                    .arg(fan_cold->getY(0), 5, 'f', 3)
+                    .arg(vc_inputs.getBool(CABS_NUM, CTRL_VVK_BLINDS_DOOR))
+                    .arg(is_DP_closed).arg(is_819_ON).arg(is_KP_on).arg(is_KVG_on).arg(is_KVV_on);
+
+    DebugMsg += QString("|n:%1 об/мин|Trac:%2|РУ25:%3|РУ23:%4")
+                    .arg(disel->getShaftFreq(), 6, 'f', 1)
+                    .arg(tracForce / 1000.0, 7, 'f', 1).arg(is_RU25_ON).arg(is_RU23_ON);
+
+    DebugMsg += QString("|РС3:%1 МПа|РС4:%2 МПа")
+                    .arg(rs3->getPressure(), 4, 'f', 2)
+                    .arg(rs4->getPressure(), 4, 'f', 2);
 }

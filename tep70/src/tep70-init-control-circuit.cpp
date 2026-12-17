@@ -15,8 +15,32 @@ void TEP70::initControlCircuit(const QString &modules_dir, const QString &custom
         km[i]->read_config("km-2202", custom_cfg_dir);
     }
 
-    cabine_switcher = new CabineSwitcher();
+    // Пока оставляю, но потом уберу
+    //cabine_switcher = new CabineSwitcher();
 
+    // Переключатель КБ1
+    KB1_switch = new LogicRelay(KB1_NUM_CONTACTS);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB1_K2_AB4, true);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB1_K4_AB2, true);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB1_K6, true);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB1_K8, true);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB2_K10_AB4, false);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB2_K12_AB2, false);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB2_K14, false);
+    KB1_switch->setInitContactState(KB1_CONTACT_CAB2_K16, false);
+
+    // Переключатель КБ2
+    KB2_switch = new LogicRelay(KB2_NUM_CONTACTS);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB1_K1, true);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB1_K3, true);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB1_K5, true);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB1_K7, true);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB2_K9, false);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB2_K11, false);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB2_K13, false);
+    KB2_switch->setInitContactState(KB2_CONTACT_CAB2_K15, false);
+
+    // Аккумуляторная батарея
     battery = new Battery();
     battery->read_config("battery", custom_cfg_dir);
 
@@ -69,6 +93,7 @@ void TEP70::initControlCircuit(const QString &modules_dir, const QString &custom
     ru42->read_config("rpu-3m", custom_cfg_dir);
     ru42->setInitContactState(0, true);
     ru42->setInitContactState(1, false);
+    ru42->setInitContactState(2, true);
 
     mv6 = new Relay(1);
     mv6->read_config("rpu-3m", custom_cfg_dir);
@@ -78,15 +103,16 @@ void TEP70::initControlCircuit(const QString &modules_dir, const QString &custom
     vtn->read_config("rpu-3m", custom_cfg_dir);
     vtn->setInitContactState(0, true);
 
-    ru4 = new Relay(1);
+    ru4 = new Relay(NUM_RU4_CONTACTS);
     ru4->read_config("rpu-3m", custom_cfg_dir);
-    ru4->setInitContactState(0, true);
+    ru4->setInitContactState(RU4_KVG_POWER, true);
 
-    ru15 = new Relay(3);
+    ru15 = new Relay(4);
     ru15->read_config("rpu-3m", custom_cfg_dir);
     ru15->setInitContactState(0, false);
     ru15->setInitContactState(1, false);
     ru15->setInitContactState(2, false);
+    ru15->setInitContactState(3, true);
 
     rv4 = new TimeRelay(1);
     rv4->read_config("rpu-3m", custom_cfg_dir);
@@ -106,4 +132,16 @@ void TEP70::initControlCircuit(const QString &modules_dir, const QString &custom
     krn->setInitContactState(3, true);
     krn->setInitContactState(4, false);
     krn->setInitContactState(5, false);
+
+    ru3 = new Relay(NUM_RU3_CONTACTS);
+    ru3->read_config("mk-6", custom_cfg_dir);
+    ru3->setInitContactState(RU3_TRACTION_ALLOW, true);
+    ru3->setInitContactState(RU3_TEMP_LAMP, false);
+
+    for (auto i = 0; i < NUM_MP; ++i)
+    {
+        mp[i] = new Relay(NUM_MP_STATES);
+        mp[i]->read_config("mk-6", custom_cfg_dir);
+        mp[i]->setInitContactState(MP_STATE, false);
+    }
 }

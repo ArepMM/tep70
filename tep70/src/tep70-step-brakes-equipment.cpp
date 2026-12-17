@@ -1,4 +1,5 @@
 #include    "tep70.h"
+#include    "tep70-controls.h"
 
 //------------------------------------------------------------------------
 //
@@ -31,7 +32,7 @@ void TEP70::stepBrakesEquipment(const double& t, const double& dt)
     // Электровоздухораспределитель
     electro_air_dist->setAirdistBCflow(air_dist->getBCflow());
     electro_air_dist->setAirdistSRflow(air_dist->getSRflow());
-    electro_air_dist->setBCpressure(bc_switch_valve->getPressure2());
+    electro_air_dist->setBCpressure(pk4->getPressure1());
     electro_air_dist->setSRpressure(supply_reservoir->getPressure());
     electro_air_dist->step(t, dt);
 
@@ -45,6 +46,7 @@ void TEP70::stepBrakesEquipment(const double& t, const double& dt)
     brake_mech[TROLLEY_FWD]->setAngularVelocity(0, wheel_omega[0]);
     brake_mech[TROLLEY_FWD]->setAngularVelocity(1, wheel_omega[1]);
     brake_mech[TROLLEY_FWD]->setAngularVelocity(2, wheel_omega[2]);
+    brake_mech[TROLLEY_FWD]->setHandBrakeForceLevel(handbrake_actor->getForceLevel());
     brake_mech[TROLLEY_FWD]->step(t, dt);
 
     // Задняя тележка управляется от реле давления 304
@@ -52,6 +54,7 @@ void TEP70::stepBrakesEquipment(const double& t, const double& dt)
     brake_mech[TROLLEY_BWD]->setAngularVelocity(0, wheel_omega[3]);
     brake_mech[TROLLEY_BWD]->setAngularVelocity(1, wheel_omega[4]);
     brake_mech[TROLLEY_BWD]->setAngularVelocity(2, wheel_omega[5]);
+    brake_mech[TROLLEY_BWD]->setHandBrakeForceLevel(handbrake_actor->getForceLevel());
     brake_mech[TROLLEY_BWD]->step(t, dt);
 
     Q_r[1] = brake_mech[TROLLEY_FWD]->getBrakeTorque(0);
@@ -71,12 +74,11 @@ void TEP70::stepBrakesEquipment(const double& t, const double& dt)
     // Рукава тормозной магистрали
     hose_bp_fwd->setPressure(anglecock_bp_fwd->getPressureToHose());
     hose_bp_fwd->setFlowCoeff(anglecock_bp_fwd->getFlowCoeff());
-    hose_bp_fwd->setCoord(train_coord + dir * (length / 2.0 - anglecock_bp_fwd->getShiftCoord()));
-    hose_bp_fwd->setShiftSide(anglecock_bp_fwd->getShiftSide());
     hose_bp_fwd->step(t, dt);
     hose_bp_bwd->setPressure(anglecock_bp_bwd->getPressureToHose());
     hose_bp_bwd->setFlowCoeff(anglecock_bp_bwd->getFlowCoeff());
-    hose_bp_bwd->setCoord(train_coord - dir * (length / 2.0 - anglecock_bp_bwd->getShiftCoord()));
-    hose_bp_bwd->setShiftSide(anglecock_bp_bwd->getShiftSide());
     hose_bp_bwd->step(t, dt);
+
+    handbrake_actor->setShaftAngle(vc_inputs.getValue(CABS_NUM, CTRL_HANDBRAKE));
+    handbrake_actor->step(t, dt);
 }

@@ -67,10 +67,24 @@ void TEP70::soundsOutput(const simulator_time_t& t, const double& dt)
         analogSignal[CAB1_SOUND_TUMBLER_BUFFERLIGHT_L + d] = tumbler_bufferliht_L[cab_idx].getSoundSignal();
         analogSignal[CAB1_SOUND_TUMBLER_BUFFERLIGHT_R + d] = tumbler_bufferliht_R[cab_idx].getSoundSignal();
         analogSignal[CAB1_SOUND_TUMBLER_NUMBER_LIGHT + d] = tumbler_number_light[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
-        analogSignal[CAB1_SOUND_TUMBLER_PANEL_POM_LIGHT + d] = sound_state_t::createSoundSignal(false);
-        analogSignal[CAB1_SOUND_TUMBLER_RESERVE_LIGHT + d] = sound_state_t::createSoundSignal(false);
-        analogSignal[CAB1_SOUND_TUMBLER_CAB_HEATER + d] = sound_state_t::createSoundSignal(false);
-        analogSignal[CAB1_SOUND_TUMBLER_CAB_FAN + d] = sound_state_t::createSoundSignal(false);
+        analogSignal[CAB1_SOUND_TUMBLER_PANEL_POM_LIGHT + d] = tumbler_panel_pom_light[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[CAB1_SOUND_TUMBLER_RESERVE_LIGHT + d] = tumbler_reserve_light[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[CAB1_SOUND_TUMBLER_CAB_HEATER + d] = tumbler_cab_heater[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[CAB1_SOUND_TUMBLER_CAB_FAN + d] = tumbler_cab_fan[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+
+        // Тумблер ПСС (декоративный)
+        analogSignal[(cab_idx == CAB1) ? CAB1_SOUND_TUMBLER_PSS : CAB2_SOUND_TUMBLER_PSS] =
+            tumbler_pss[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+
+        // Тумблеры пульта
+        analogSignal[SOUND_CAB1_TUMBLER_GAUGES_POWER + cab_idx] = tumbler_gauges_power[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[SOUND_CAB1_TUMBLER_RADIO_KV + cab_idx] = tumbler_radio_kv[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[SOUND_CAB1_TUMBLER_RADIO_UKV + cab_idx] = tumbler_radio_ukv[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[SOUND_CAB1_TUMBLER_ALSN_FREQ + cab_idx] = tumbler_alsn_freq[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+
+        // Кнопки пульта
+        analogSignal[SOUND_CAB1_BUTTON_MANEUVER + cab_idx] = button_maneuver[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+        analogSignal[SOUND_CAB1_BUTTON_SVISTOK_MANEUVER + cab_idx] = button_svistok_maneuver[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
 
         // ЭПК
         analogSignal[CAB1_SOUND_EPK_INSERT_KEY + d] = epk[cab_idx]->getSoundSignal(AutoTrainStop::KEY_INSERTED);
@@ -139,6 +153,54 @@ void TEP70::soundsOutput(const simulator_time_t& t, const double& dt)
 
     analogSignal[SOUND_AZV_MOTOR_COMPRESSOR] = azv_motor_compressor.getSoundSignal(Trigger::CHANGE_SOUND);
 
+    // Звуки АЗВ ВВК
+    analogSignal[SOUND_AZV_BUFFER_LIGHTS] = azv_buffer_lights.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_CONTROL_CIRCUIT] = azv_control_circuit.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_DISEL_LIGHT] = azv_disel_light.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_EPK_POWER_MINUS] = azv_epk_power_minus.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_EPK_POWER_PLUS] = azv_epk_power_plus.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_FIRE_ALARM] = azv_fire_alarm.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_FUEL_PUMP_VVK] = azv_fuel_pump_vvk.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_HEATER] = azv_heater.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_SOCKETS_POWER] = azv_sockets_power.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_SOCKETS_POWER_2] = azv_gauges_power.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_TROLLEYS_LIGHT] = azv_trolleys_light.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_VVK_LIGHT] = azv_vvk_light.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_AZV_WATCH_DISEL_LIGHT] = azv_watch_disel_light.getSoundSignal(Trigger::CHANGE_SOUND);
+
+    // Звуки органов панели ВВК (без кнопок)
+    analogSignal[SOUND_VVK_EDT_TUMBLER] = edt_tumbler.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_VVK_SHUNTING_TUMBLER] = shunting_tumbler.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_VVK_MANUAL_FUEL_PUMP] = manual_fuel_pumping.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_VVK_RESERVED_FUEL_PUMP] = reserved_fuel_pump.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_VVK_AUTOSTOP_TUMBLER] = autostop_tumbler.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_VVK_ISOLATION_CHECK] = isolation_check.getSoundSignal(Trigger::CHANGE_SOUND);
+    analogSignal[SOUND_VVK_FOUND_GROUND_SWITCH] = found_ground_switch.getSoundSignal();
+
+    // Звуки тумблеров ОМ
+    for (size_t i = 0; i < NUM_MOTORS; ++i)
+        analogSignal[SOUND_TUMBLER_OM1 + i] = tumbler_om[i].getSoundSignal(Trigger::CHANGE_SOUND);
+
+    for (auto cab_idx : {CAB1, CAB2})
+    {
+        analogSignal[SOUND_CAB1_TUMBLER_HEATER + cab_idx] = tumbler_heater[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+
+        analogSignal[SOUND_CAB1_AZV_VENT + cab_idx] = azv_ventilation[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+
+        // Тумблер освещения кабины
+        analogSignal[SOUND_CAB1_TUMBLER_CABINE_LIGHT + cab_idx] = tumbler_cabine_light[cab_idx].getSoundSignal(Trigger::CHANGE_SOUND);
+    }
+
+    // Звуки переключателей ВВК
+    for (size_t i = 0; i < VVK_SW_NUM; ++i)
+        analogSignal[SOUND_VVK_SW_PA1 + i] = vvk_sw[i].getSoundSignal(Trigger::CHANGE_SOUND);
+
+    // Звук тумблера числа тепловозов
+    analogSignal[SOUND_TUMBLER_LOCO_COUNT] = tumbler_loco_count.getSoundSignal(Trigger::CHANGE_SOUND);
+
+    // Звук рубильника АКБ
+    analogSignal[SOUND_ACCUM_SWITCH] = accum_switch.getSoundSignal(Trigger::CHANGE_SOUND);
+
     // Мотор-компрессор
     analogSignal[SOUND_MOTOR_COMPRESSOR] = motor_compressor->getSoundSignal();
 
@@ -153,4 +215,20 @@ void TEP70::soundsOutput(const simulator_time_t& t, const double& dt)
 
     // Песочница
     analogSignal[SOUND_SAND_DELIVERY] = sand_system->getSoundSignal();
+
+    // Звуки жалюзи воды, масла, верхних — через BlindsActor
+    analogSignal[SOUND_WATER_BLINDS_OPEN] = water_blinds_actor->getSoundSignal(BlindsActor::OPEN_SOUND);
+    analogSignal[SOUND_WATER_BLINDS_CLOSE] = water_blinds_actor->getSoundSignal(BlindsActor::CLOSE_SOUND);
+    analogSignal[SOUND_OIL_BLINDS_OPEN] = oil_blinds_actor->getSoundSignal(BlindsActor::OPEN_SOUND);
+    analogSignal[SOUND_OIL_BLINDS_CLOSE] = oil_blinds_actor->getSoundSignal(BlindsActor::CLOSE_SOUND);
+    analogSignal[SOUND_TOP_BLINDS_OPEN] = top_blinds_actor->getSoundSignal(BlindsActor::OPEN_SOUND);
+    analogSignal[SOUND_TOP_BLINDS_CLOSE] = top_blinds_actor->getSoundSignal(BlindsActor::CLOSE_SOUND);
+
+    // Вентиляторы холодильника
+    analogSignal[SOUND_COOLER_FAN_HOT] = fan_hot_aero->getSoundSignal();
+    analogSignal[SOUND_COOLER_FAN_COLD] = fan_cold_aero->getSoundSignal();
+
+    // Звуки жалюзи ЭДТ
+    analogSignal[SOUND_EDT_BLINDS_OPEN] = EDB_blinds_actor->getSoundSignal(0);
+    analogSignal[SOUND_EDT_BLINDS_CLOSE] = EDB_blinds_actor->getSoundSignal(1);
 }

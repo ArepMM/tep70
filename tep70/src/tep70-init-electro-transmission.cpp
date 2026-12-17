@@ -12,15 +12,18 @@ void TEP70::initElectroTransmission(const QString &modules_dir, const QString &c
     // Возбудитель главного генератора
     field_gen = new FieldGenerator();
 
-    kvv = new Relay(1);
+    kvv = new Relay(NUM_KVV_CONTACTS);
     kvv->read_config("mk-6", custom_cfg_dir);
-    kvv->setInitContactState(0, false);
+    kvv->setInitContactState(KVV_CONTACT_MAIN, false);
+    kvv->setInitContactState(KVV_CONTACT_POWER_RESET, true);
+    kvv->setInitContactState(KVV_SELF_POWER, false);
 
-    kvg = new Relay(3);
+    kvg = new Relay(NUM_KVG_CONTACTS);
     kvg->read_config("mk-6", custom_cfg_dir);
-    kvg->setInitContactState(0, false);
-    kvg->setInitContactState(1, true);
-    kvg->setInitContactState(2, false);
+    kvg->setInitContactState(KVG_TRAC_GEN_FIELD_ON, false);
+    kvg->setInitContactState(KVG_VTN_OFF, true);
+    kvg->setInitContactState(KVG_FIELD_REG_ON, false);
+    kvg->setInitContactState(KVG_FOR_RU28_ON, false);
 
     trac_gen = new TracGenerator();
     trac_gen->read_config("trac-generator", custom_cfg_dir);
@@ -38,11 +41,11 @@ void TEP70::initElectroTransmission(const QString &modules_dir, const QString &c
         motor[i]->load_magnetic_char(custom_cfg_dir + QDir::separator() + "ed-119.txt");
         motor[i]->load_eff_coeff(custom_cfg_dir + QDir::separator() + "ed-119-eff_coeff.txt");
 
-        kp[i] = new Relay(3);
+        kp[i] = new Relay(NUM_KP_CONTACTS);
         kp[i]->read_config("mk-6", custom_cfg_dir);
-        kp[i]->setInitContactState(0, false);
-        kp[i]->setInitContactState(1, true);
-        kp[i]->setInitContactState(2, false);
+        kp[i]->setInitContactState(KP_POWER_ON, false);
+        kp[i]->setInitContactState(KP_OFF, true);
+        kp[i]->setInitContactState(KP_ON, false);
     }
 
     kp[6] = new Relay(3);
@@ -91,6 +94,8 @@ void TEP70::initElectroTransmission(const QString &modules_dir, const QString &c
     ru9->read_config("mk-6", custom_cfg_dir);
     ru9->setInitContactState(RU9_EPK_CTRL, false);
 
-    ru21->read_config("mk-6", custom_cfg_dir);
-    ru21->setInitContactState(RU21_TRAC_ON, true);
+    rv2 = new TimeRelay(NUM_RV2_CONTACTS);
+    rv2->read_config("rpu-3m", custom_cfg_dir);
+    rv2->setTimeoutOff(0.8);
+    rv2->setInitContactState(RV2_KP_ON_OFF, false);
 }

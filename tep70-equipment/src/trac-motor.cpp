@@ -17,6 +17,8 @@ TractionMotor::TractionMotor(QObject *parent) : Device(parent)
   , mode(1)
   , omega(0.0)
   , In(0.0)
+  , Imax(1500.0)
+  , is_crashed(false)
   , E(0.0)
 {
 
@@ -53,6 +55,18 @@ void TractionMotor::preStep(state_vector_t &Y, double t)
 {
     Q_UNUSED(t)
 
+    if (abs(Y[0]) >= Imax)
+    {
+        is_crashed = true;
+    }
+
+    if (is_crashed)
+    {
+        Y[0] = Y[1] = 0;
+        M = 0;
+        return;
+    }
+
     switch (mode)
     {
     case 1:
@@ -72,6 +86,10 @@ void TractionMotor::preStep(state_vector_t &Y, double t)
         }
     case -1:
         {
+
+            M = Y[0] * cPhi(Y[1] * revers_state) * eff_coef.getValue(qAbs(Y[0]));
+            Y[0] = is_ancor_Rb_ON * Y[0];
+
             break;
         }
 
@@ -90,15 +108,19 @@ void TractionMotor::ode_system(const state_vector_t &Y,
 {
     Q_UNUSED(t)
 
+    if (is_crashed)
+    {
+        dYdt[0] = dYdt[1] = 0;
+        return;
+    }
+
     switch (mode)
     {
     case 1:
         {
-            E = cPhi(beta * Y[0] * revers_state) * omega;
-
             double R = Ra + beta * (Rf + Rd);
 
-            dYdt[0] = (Ua - Y[0] * R - E) / Ta / Ra;
+            dYdt[0] = (Ua - Y[0] * R -  cPhi(beta * Y[0] * revers_state) * omega) / Ta / Ra;
 
             dYdt[1] = 0;
 
@@ -107,6 +129,11 @@ void TractionMotor::ode_system(const state_vector_t &Y,
 
     case -1:
         {
+            double R = Ra + Rb;
+
+            dYdt[0] = is_ancor_Rb_ON * (-Y[0] * R - cPhi(Y[1] * revers_state) * omega) / Ta / R;
+
+            dYdt[1] = (Uf - (Rf + Rd) * Y[1]) / Tf / (Rf + Rd);
 
             break;
         }
@@ -134,8 +161,10 @@ void TractionMotor::load_config(CfgReader &cfg)
     cfg.getDouble(secName, "Ra", Ra);
     cfg.getDouble(secName, "Rf", Rf);
     cfg.getDouble(secName, "Rd", Rd);
+    cfg.getDouble(secName, "Rb", Rb);
     cfg.getDouble(secName, "Ta", Ta);
     cfg.getDouble(secName, "Tf", Tf);
+    cfg.getDouble(secName, "Imax", Imax);
 }
 
 //------------------------------------------------------------------------------

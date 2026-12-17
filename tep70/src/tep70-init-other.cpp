@@ -15,5 +15,5 @@ void TEP70::initOther(const QString &modules_dir, const QString &custom_cfg_dir)
     sand_system = new SandingSystem();
     sand_system->read_config("sanding-system");
     sand_system->setSandMassMax(payload_mass);
-    sand_system->setSandLevel(payload_coeff);
+    sand_system->setSandLevel(payload_coeff);    
 }

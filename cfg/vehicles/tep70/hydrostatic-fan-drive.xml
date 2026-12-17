@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>1</Order>
+        <SubStepNum>1</SubStepNum>
+        <Solver>euler</Solver>
+
+        <V0_nom>1.25e-5</V0_nom>
+        <V_motor>8.0e-6</V_motor>
+        <eta_vol>0.9</eta_vol>
+        <tau>15.0</tau>
+        <gear_ratio>1.05</gear_ratio>
+        <K_hyd>100.0</K_hyd>
+        <p_relief>4.5e7</p_relief>
+    </Device>
+</Config>

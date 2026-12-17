@@ -11,9 +11,6 @@
 TEP70::TEP70() : Vehicle()
 {
     analogSignal.resize(SIGNALS_NUM_TOTAL);
-
-    pressed_keys_by_cabine.resize(CABS_NUM);
-    pressed_keys_by_cabine.shrink_to_fit();
 }
 
 //------------------------------------------------------------------------------
@@ -44,6 +41,8 @@ void TEP70::initialization()
 
     initOilSystem(modules_dir, custom_cfg_dir);
 
+    initCooler(modules_dir, custom_cfg_dir);
+
     initPneumoSupply(modules_dir, custom_cfg_dir);
 
     initBrakesControl(modules_dir, custom_cfg_dir);
@@ -59,6 +58,8 @@ void TEP70::initialization()
     initOther(modules_dir, custom_cfg_dir);
 
     initControl(modules_dir, custom_cfg_dir);
+
+    initElectrodynamicBrake(modules_dir, custom_cfg_dir);
 /*
     reg = new Registrator(0.1);
     reg->setFileName("tep70-char");
@@ -77,7 +78,7 @@ void TEP70::process(const simulator_time_t& t, const double& dt)
     if (needDebugMsg)
         debugPrint(t, dt);
 
-    keyProcess(t, dt);
+    stepControls(t.simulation_seconds, dt);    
 
     signalsOutput(t, dt);
 
@@ -92,6 +93,7 @@ void TEP70::process(const simulator_time_t& t, const double& dt)
 void TEP70::preStep(const double& t)
 {
     preStepCouplings(t);
+    preStepHoses(t);
 }
 
 //------------------------------------------------------------------------------
@@ -104,6 +106,8 @@ void TEP70::step(const double& t, const double& dt)
     stepControlCircuit(t, dt);
 
     stepFuelSystem(t, dt);
+
+    stepCooler(t, dt);
 
     stepDisel(t, dt);
 
@@ -122,6 +126,14 @@ void TEP70::step(const double& t, const double& dt)
     stepSafetyDevices(t, dt);
 
     stepOther(t, dt);
+
+    stepLighting(t, dt);
+
+    stepControlLamps(t, dt);
+
+    stepGaugesPower(t, dt);
+
+    stepElectroDymanicBrake(t, dt);
 
     autoStartTimer->step(t, dt);
 

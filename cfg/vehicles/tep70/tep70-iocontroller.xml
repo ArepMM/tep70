@@ -1,0 +1,1682 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Common>
+		<CabinesNum>2</CabinesNum>
+	</Common>
+
+	<!--
+		АЗВ
+	-->
+	<Control>
+		<ID>100</ID>
+		<Name>АЗВ Освещение кабины (АВ26)</Name>
+		<Description>Включение освещения кабины</Description>
+		<Type>Toggle</Type>
+		<value1>1</value1>
+		<value2>1</value2>		
+		<ObjectNameCab1>Cab1_AZV_cabine_light</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_AZV_cabine_light</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>101</ID>
+		<Name>Освещение пульта (АВ25)</Name>
+		<Description>Включение подсветки приборных панелей</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_L</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_panel_light</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_panel_light</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>102</ID>
+		<Name>Управление общее (АВ2)</Name>
+		<Description>Включение цепей управления</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_U</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_common_control</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_common_control</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>103</ID>
+		<Name>Управление тепловозом (АВ1)</Name>
+		<Description>Включение цепей управления тепловозом</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_I</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_upr_tepl</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_upr_tepl</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>104</ID>
+		<Name>Топливный насос (АВ4)</Name>
+		<Description>Включение электропитания топливного насоса</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_P</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_fuel_pump</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_fuel_pump</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>105</ID>
+		<Name>ЭДТ (АВ7)</Name>
+		<Description>Включение электродинамического тормоза</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_F</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_edt_on</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_edt_on</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>106</ID>
+		<Name>ЭПТ (АВ19)</Name>
+		<Description>Включение электропневматического тормоза</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_V</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_ept_on</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_ept_on</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>107</ID>
+		<Name>ЭПТ питание (АВ18)</Name>
+		<Description>Питание цепей электропневматического тормоза</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_V</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_ept_power</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_ept_power</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>108</ID>
+		<Name>Прожектор тускло (АВ23)</Name>
+		<Description>Включение прожектора (тусклый свет)</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_H</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_spotlight_low</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_spotlight_low</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>109</ID>
+		<Name>Прожектор ярко (АВ24)</Name>
+		<Description>Включение прожектора (яркий свет)</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_H</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_spotlight_high</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_spotlight_high</ObjectNameCab2>
+	</Control>
+
+	<!--
+		Тумблеры (3-поз)
+	-->
+	<Control>
+		<ID>110</ID>
+		<Name>Ослабление поля I ступени (Тб 1)</Name>
+		<Description>Ручное/автоматическое ослабление поля I ступени</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<KeyNameInc>KEY_1</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_1</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>		
+		<ObjectNameCab1>Cab1_tumbler_field_weak1</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_field_weak1</ObjectNameCab2>
+		<PositionsNames>Ручное,Выключено,Автоматически</PositionsNames>
+	</Control>
+
+	<Control>
+		<ID>111</ID>
+		<Name>Ослабление поля II ступени (Тб 2)</Name>
+		<Description>Ручное/автоматическое ослабление поля II ступени</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<KeyNameInc>KEY_2</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_2</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectNameCab1>Cab1_tumbler_field_weak2</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_field_weak2</ObjectNameCab2>
+		<PositionsNames>Ручное,Выключено,Автоматически</PositionsNames>
+	</Control>
+
+	<Control>
+		<ID>112</ID>
+		<Name>Управление жалюзи воды (Тб 8)</Name>
+		<Description>Ручное/автоматическое управление жалюзи водяных радиаторов</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<KeyNameInc>KEY_3</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_3</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectNameCab1>Cab1_tumbler_water_zaluzi</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_water_zaluzi</ObjectNameCab2>
+		<PositionsNames>Ручное,Выключено,Автоматически</PositionsNames>
+	</Control>
+
+	<Control>
+		<ID>113</ID>
+		<Name>Управление жалюзи масла (Тб 9)</Name>
+		<Description>Ручное/автоматическое управление жалюзи маслоохладителя</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<KeyNameInc>KEY_4</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_4</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectNameCab1>Cab1_tumbler_oil_zaluzi</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_oil_zaluzi</ObjectNameCab2>
+		<PositionsNames>Ручное,Выключено,Автоматически</PositionsNames>
+	</Control>
+
+	<!--
+		Тумблеры (Toggle)
+	-->
+	<Control>
+		<ID>114</ID>
+		<Name>Вольтметр ЦУ/ЭПТ (Тб 15)</Name>
+		<Description>Переключение вольтметра между цепями управления и ЭПТ</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_9</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_voltmeter</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_voltmeter</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>115</ID>
+		<Name>Аварийная остановка дизеля (Тб 6)</Name>
+		<Description>Аварийная остановка дизеля</Description>
+		<Type>Toggle</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<KeyName>KEY_0</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_disel_stop</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_disel_stop</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>116</ID>
+		<Name>Буферный фонарь левый (Тб 35)</Name>
+		<Description>Управление левым буферным фонарём</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<KeyNameInc>KEY_G</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_G</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectNameCab1>Cab1_tumbler_bufferlight_L</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_bufferlight_L</ObjectNameCab2>
+		<PositionsNames>Красный,Выключено,Белый</PositionsNames>
+	</Control>
+
+	<Control>
+		<ID>117</ID>
+		<Name>Буферный фонарь правый (Тб 36)</Name>
+		<Description>Управление правым буферным фонарём</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<KeyNameInc>KEY_J</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_J</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectNameCab1>Cab1_tumbler_bufferlight_R</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_bufferlight_R</ObjectNameCab2>
+		<PositionsNames>Красный,Выключено,Белый</PositionsNames>
+	</Control>
+
+	<Control>
+		<ID>118</ID>
+		<Name>Номерные знаки (Тб 37)</Name>
+		<Description>Включение подсветки номерных знаков</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Backslash</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_number_light</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_number_light</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>119</ID>
+		<Name>Подсветка пульта помощника</Name>
+		<Description>Включение подсветки пульта помощника</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_panel_pom_light</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_panel_pom_light</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>120</ID>
+		<Name>Резервный свет</Name>
+		<Description>Включение резервного освещения</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_reserve_light</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_reserve_light</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>121</ID>
+		<Name>Калорифер кабины</Name>
+		<Description>Включение калорифера кабины</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_cab_heater</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_cab_heater</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>122</ID>
+		<Name>Вентилятор кабины</Name>
+		<Description>Включение вентилятора кабины</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_cab_fan</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_cab_fan</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>232</ID>
+		<Name>Тумблер ПСС</Name>
+		<Description>Тумблер сигнализации ПСС (декоративный)</Description>
+		<Type>Toggle</Type>
+		<value1>1</value1>
+		<value2>1</value2>
+		<ObjectNameCab1>Cab1_tumbler_PSS</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_PSS</ObjectNameCab2>
+</Control>
+
+	<!-- КНОПКИ ПУЛЬТА -->
+	<Control>
+		<ID>291</ID>
+		<Name>Маневровая</Name>
+		<Description>Кнопка маневрового режима</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_maneuver</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_maneuver</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>292</ID>
+		<Name>Свисток маневровый</Name>
+		<Description>Кнопка маневрового свистка</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_svistok_maneuver</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_svistok_maneuver</ObjectNameCab2>
+	</Control>
+
+	<!-- КНОПКИ ПУЛЬТА (НОВЫЕ) -->
+	<Control>
+		<ID>293</ID>
+		<Name>Вызов помощника</Name>
+		<Description>Вызов помощника машиниста</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_call_driver_assistant</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_call_driver_assistant</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>294</ID>
+		<Name>Проверка ЭДТ</Name>
+		<Description>Проверка тормоза ЭДТ</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<AllowHold>1</AllowHold>
+		<ObjectNameCab1>Cab1_button_check_EDB</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_check_EDB</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>295</ID>
+		<Name>Проверка пожарной</Name>
+		<Description>Проверка пожарной сигнализации</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_check_Fire_Alarm</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_check_Fire_Alarm</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>296</ID>
+		<Name>Поиск неисправностей</Name>
+		<Description>Кнопка поиска неисправностей</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_find_troubles</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_find_troubles</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>297</ID>
+		<Name>Сброс защит</Name>
+		<Description>Сброс/установка защит</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_reset_set_protections</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_reset_set_protections</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>298</ID>
+		<Name>Пустая 1</Name>
+		<Description>Пустая кнопка 1</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_Empty1</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_Empty1</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>299</ID>
+		<Name>Пустая 2</Name>
+		<Description>Пустая кнопка 2</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_Empty2</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_Empty2</ObjectNameCab2>
+	</Control>
+
+	<!--
+		Кнопки (существующие)
+	-->
+	<Control>
+		<ID>123</ID>
+		<Name>Пуск дизеля (Кн 3)</Name>
+		<Description>Пуск дизеля</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_P</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<ObjectNameCab1>Cab1_button_disel_start</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_disel_start</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>124</ID>
+		<Name>Отпуск тормозов (Кн 17)</Name>
+		<Description>Отпуск тормозов</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Slash</KeyName>		
+		<ObjectNameCab1>Cab1_button_brake_release</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_brake_release</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>125</ID>
+		<Name>Свисток (Кн 7)</Name>
+		<Description>Звуковой сигнал свистком</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Space</KeyName>		
+		<ObjectNameCab1>Cab1_button_svistok</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_svistok</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>190</ID>
+		<Name>Свисток (пульт помощника)</Name>
+		<Description>Звуковой сигнал свистком (пульт помощника)</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_pom_svistok</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_pom_svistok</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>126</ID>
+		<Name>Тифон (Кн 6)</Name>
+		<Description>Звуковой сигнал тифоном</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_B</KeyName>
+		<ObjectNameCab1>Cab1_button_tifon</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_tifon</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>191</ID>
+		<Name>Тифон (пульт помощника)</Name>
+		<Description>Звуковой сигнал тифоном (пульт помощника)</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_button_pom_tifon</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_pom_tifon</ObjectNameCab2>
+	</Control>
+
+	<!--
+		Рукоятки бдительности (без мыши)
+	-->
+	<Control>
+		<ID>127</ID>
+		<Name>РБС</Name>
+		<Description>Подтверждение бдительности (рукоятка бдительности специальная)</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_M</KeyName>
+		<ObjectNameCab1>Cab1_RBS</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_RBS</ObjectNameCab2>		
+	</Control>
+
+	<Control>
+		<ID>128</ID>
+		<Name>РБ</Name>
+		<Description>Подтверждение бдительности</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Z</KeyName>
+		<ObjectNameCab1>Cab1_RB1</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_RB1</ObjectNameCab2>		
+	</Control>
+
+	<Control>
+		<ID>129</ID>
+		<Name>РБП</Name>
+		<Description>Подтверждение бдительности помощником</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>		
+		<ObjectNameCab1>Cab1_RBP</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_RBP</ObjectNameCab2>		
+	</Control>
+
+	<!--
+		Переключатели
+	-->
+	<Control>
+		<ID>130</ID>
+		<Name>Переключатель тормозного усилия</Name>
+		<Description>Установка тормозного усилия (12 позиций)</Description>
+		<Type>Switcher</Type>
+		<value1>7</value1>
+		<value2>7</value2>
+		<NumPositions>12</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>11</MaxValue>
+		<KeyNameInc>KEY_Period</KeyNameInc>		
+		<KeyNameDec>KEY_Comma</KeyNameDec>
+		<ObjectNameCab1>Cab1_brake_force_switch</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_brake_force_switch</ObjectNameCab2>		
+	</Control>
+
+	<!--
+		Контроллер машиниста
+	-->
+	<Control>
+		<ID>140</ID>
+		<Name>Вставка реверсивной рукоятки</Name>
+		<Description>Извлечь/вставить реверсивную рукоятку</Description>
+		<Type>Toggle</Type>
+		<value1>1</value1>
+		<value2>0</value2>
+		<KeyName>KEY_W</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		
+		<ObjectNameCab1>Cab1_revers_holder</ObjectNameCab1>
+		<AnimationNameCab1>Cab1_KM_reversor</AnimationNameCab1>
+		
+		<ObjectNameCab2>Cab2_revers_holder</ObjectNameCab2>
+		<AnimationNameCab2>Cab2_KM_reversor</AnimationNameCab2>
+		
+		<PositionsNames>Извлечена,Вставлена</PositionsNames>
+		<ActionNames>Извлечь,Вставить</ActionNames>
+	</Control>
+
+	<Control>
+		<ID>144</ID>
+		<Name>Реверсивная рукоятка</Name>
+		<Description>Положение реверсивного вала</Description>
+		<Type>Switcher</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>-1</MinValue>
+		<MaxValue>1</MaxValue>
+		<KeyNameInc>KEY_W</KeyNameInc>		
+		<KeyNameDec>KEY_S</KeyNameDec>		
+		<ObjectNameCab1>Cab1_KM_reversor</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_KM_reversor</ObjectNameCab2>
+		<PositionsNames>Назад,0,Вперед</PositionsNames>
+	</Control>
+
+	<Control>
+		<ID>145</ID>
+		<Name>Штурвал КМ</Name>
+		<Description>Управление тягой. Задание оборотов вала дизеля</Description>
+		<Type>KM2202</Type>
+		<NumParams>1</NumParams>
+		<value1>3</value1>
+		<value2>3</value2>
+		<NumPositions>19</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>18</MaxValue>
+		<SelsinSpeed>5.0</SelsinSpeed>
+		<KeyNameInc>KEY_A</KeyNameInc>		
+		<KeyNameDec>KEY_D</KeyNameDec>
+
+		<!-- Настройки сброса до заданной позиции -->
+		<ResetKey>KEY_D</ResetKey>
+		<ResetModkey>Ctrl</ResetModkey>
+		<PositionForReset>3</PositionForReset>
+
+		<ObjectNameCab1>Cab1_KM_shturval</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_KM_shturval</ObjectNameCab2>
+	</Control>
+
+	<!--
+		ЭПК
+	-->
+	<Control>
+		<ID>141</ID>
+		<Name>Извлечь/вставить ключ ЭПК</Name>
+		<Description>Извлечь/вставить ключ электропневматического клапана</Description>
+		<Type>Toggle</Type>
+		<value1>1</value1>
+		<value2>0</value2>
+		<KeyName>KEY_N</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+
+		<ObjectNameCab1>Cab1_EPK_key_holder</ObjectNameCab1>
+		<AnimationNameCab1>Cab1_EPK_key</AnimationNameCab1>
+
+		<ObjectNameCab2>Cab2_EPK_key_holder</ObjectNameCab2>
+		<AnimationNameCab2>Cab2_EPK_key</AnimationNameCab2>
+
+		<PositionsNames>Извлечен,Вставлен</PositionsNames>
+		<ActionNames>Извлечь,Вставить</ActionNames>
+	</Control>
+
+	<Control>
+		<ID>143</ID>
+		<Name>Ключ ЭПК</Name>
+		<Description>Включение/отключение электропневматического клапана</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_N</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_EPK_key</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_EPK_key</ObjectNameCab2>
+	</Control>
+
+	<!--
+		Устройство блокировки тормозов УБТ-367
+	-->
+	<Control>
+		<ID>142</ID>
+		<Name>Рукоятка УБТ-367</Name>
+		<Description>Извлечь/Вставить рукоятку</Description>
+		<Type>Toggle</Type>
+		<value1>1</value1>
+		<value2>0</value2>
+		<KeyName>KEY_BackSpace</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+
+		<ObjectNameCab1>Cab1_Bl_367_holder</ObjectNameCab1>
+		<AnimationNameCab1>Cab1_ruk_367</AnimationNameCab1>
+		
+		<ObjectNameCab2>Cab2_Bl_367_holder</ObjectNameCab2>
+		<AnimationNameCab2>Cab2_ruk_367</AnimationNameCab2>
+
+		<PositionsNames>Извлечена,Вставлена</PositionsNames>
+		<ActionNames>Извлечь,Вставить</ActionNames>
+	</Control>
+
+<Control>
+		<ID>152</ID>
+		<Name>Комбинированный кран УБТ-367</Name>
+		<Description>Переключение между двойной тягой, поездным и экстренным торможением</Description>
+		<Type>Switcher</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<NumPositions>3</NumPositions>
+		<MinValue>-1</MinValue>
+		<MaxValue>1</MaxValue>
+		<KeyNameInc>KEY_BackSpace</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_BackSpace</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>Cab1_comb_kran</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_comb_kran</ObjectNameCab2>
+		<PositionsNames>Двойная тяга,Открыт,ЭТ</PositionsNames>	
+	</Control>
+
+	<!--
+		Тормозные краны
+	-->
+	<Control>
+		<ID>150</ID>
+		<Name>Поездной кран машиниста 395</Name>
+		<Description>Управление тормозами поезда</Description>
+		<Type>Switcher</Type>
+		<value1>1</value1>
+		<value2>6</value2>
+		<NumPositions>7</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>6</MaxValue>
+		<KeyNameDec>KEY_Semicolon</KeyNameDec>
+		<KeyNameInc>KEY_Quote</KeyNameInc>
+		<PositionsNames>I,II,III,IV,IVa,IV,VI,</PositionsNames>	
+
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+
+		<!-- Установки заданной позиции по комбинации -->
+		<PositionModkey>Alt</PositionModkey>
+		<PositionKeys>(KEY_1;0),(KEY_2;1),(KEY_3;2),(KEY_4;3),(KEY_5;4),(KEY_6;5),(KEY_7;6)</PositionKeys>
+
+		<ObjectNameCab1>Cab1_kran395-ruk</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_kran395-ruk</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>151</ID>
+		<Name>Кран вспомогательного тормоза 254</Name>
+		<Description>Управление тормозами локомотива</Description>
+		<Type>Axis</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<Speed>2.0</Speed>
+		<MinValue>-0.03</MinValue>
+		<MaxValue>1</MaxValue>
+		<KeyNameInc>KEY_Rightbracket</KeyNameInc>
+	    <KeyNameDec>KEY_Leftbracket</KeyNameDec>
+	    <IncButtonName>RIGHT_BUTTON</IncButtonName>
+	    <DecButtonName>LEFT_BUTTON</DecButtonName>
+	    <SpringReturnLow>0.0</SpringReturnLow>
+		<ObjectNameCab1>Cab1_kran254-ruk</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_kran254-ruk</ObjectNameCab2>
+
+		<!-- Установки заданной позиции по комбинации -->
+		<PositionModkey>Alt</PositionModkey>
+		<PositionKeys>(KEY_8;0),(KEY_9;0.25),(KEY_0;0.5),(KEY_Minus;0.75),(KEY_Equals;1.0)</PositionKeys>
+
+	</Control>
+
+	<!--
+		Компрессор (общий)
+	-->
+	<Control>
+		<ID>160</ID>
+		<Name>Мотор-компрессор (АВ 9)</Name>
+		<Description>Включение мотор-компрессора</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<KeyName>KEY_5</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectName>AZV_Compressor</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>242</ID>
+		<Name>АЗВ буферные фонари (АВ 27)</Name>
+		<Description>Включение АЗВ буферных фонарей</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_buffer_lights</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>243</ID>
+		<Name>АЗВ вспомогательные цепи</Name>
+		<Description>Включение АЗВ вспомогательных цепей (тифоны и т.п.)</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_control_circuit</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>244</ID>
+		<Name>АЗВ Освещение дизельного помещения (АВ 29)</Name>
+		<Description>Включение АЗВ освещения дизельного помещения</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>AZV_disel_light</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>245</ID>
+		<Name>АЗВ питание ЭПК (-)</Name>
+		<Description>Включение АЗВ питания ЭПК минус</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_epk_power_minus</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>246</ID>
+		<Name>АЗВ питание ЭПК (+)</Name>
+		<Description>Включение АЗВ питания ЭПК плюс</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_epk_power_plus</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>247</ID>
+		<Name>АЗВ пожарная сигнализация</Name>
+		<Description>Включение АЗВ пожарной сигнализации</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_fire_alarm</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>248</ID>
+		<Name>АЗВ топливный насос (АВ 11)</Name>
+		<Description>АЗВ силовой цепи топливного насоса</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_fuel_pump</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>249</ID>
+		<Name>АЗВ Калорифер (АВ 10)</Name>
+		<Description>Включение АЗВ калорифера</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_heater</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>250</ID>
+		<Name>АЗВ питание розеток (АВ 31)</Name>
+		<Description>Включение АЗВ розеток</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_sockets_power</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>251</ID>
+		<Name>АЗВ питание прибров (АВ 14)</Name>
+		<Description>Включение преобразователя 110/27 питания термометров и манометров</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>AZV_gauges_power</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>252</ID>
+		<Name>АЗВ Освещение подкузовное (АВ 32)</Name>
+		<Description>Включение АЗВ освещения тележек</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>AZV_trolleys_light</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>253</ID>
+		<Name>АЗВ Освещение ВВК (АВ 28)</Name>
+		<Description>Включение АЗВ освещения ВВК</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>AZV_VVK_light</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>254</ID>
+		<Name>АЗВ Дежурное освещение дизельного помещения (АВ 30)</Name>
+		<Description>Включение дежурного освещения дизельного помещения</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>AZV_watch_disel_light</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>255</ID>
+		<Name>Электродинамический тормоз (Тб 62)</Name>
+		<Description>Включение электродинамического тормоза</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_EDT</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>256</ID>
+		<Name>Шунтировка ЭПКА (Тб 67)</Name>
+		<Description>Исключает контакты ЭПК автостопа из цепей блокировки тяги</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>tumbler_shunting_EPK</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>257</ID>
+		<Name>Ручная подкачка масла (Тб 3)</Name>
+		<Description>Включение ручной подкачки масла в обход схемы пуска дизеля</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>tumbler_manual_oil_pumping</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>258</ID>
+		<Name>Резарвный топливный насос (Тб 5)</Name>
+		<Description>Шунтирование размыкающих контактор РУ6 в цепи контактора топливного насоса</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>tumbler_reserved_fuel_pump</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>259</ID>
+		<Name>Автостоп (Тб 61)</Name>
+		<Description>Резервное питание автостопа от АКБ</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>tumbler_autostop</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>260</ID>
+		<Name>Питание прибора "Проверка изоляции"</Name>
+		<Description>Включить питание прибора проверки изоляции</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>tumbler_check_isolation_resistence</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>261</ID>
+		<Name>Поиск "земли"</Name>
+		<Description>Переключатель обнаружения заземления</Description>
+		<Type>Switcher</Type>
+		<value>0</value>
+		<NumPositions>21</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>20</MaxValue>
+		<ObjectName>switch_found_ground</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>262</ID>
+		<Name>Возврат реле земли</Name>
+		<Description>Возврат реле земли РМ2</Description>
+		<Type>Button</Type>
+		<value>0</value>
+		<ObjectName>button_release_ground_relay</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>263</ID>
+		<Name>Кнопка удержания топливного насоса (Кн 4)</Name>
+		<Description>Удержание питания топливного насоса</Description>
+		<Type>Button</Type>
+		<value>0</value>
+		<KeyName>KEY_0</KeyName>
+		<AllowHold>1</AllowHold>
+		<ObjectName>button_keep_fuel_pump_power</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>264</ID>
+		<Name>"-" - корпус</Name>
+		<Description>Проверка изоляции минуса цепей управления</Description>
+		<Type>Button</Type>
+		<value>0</value>
+		<ObjectName>button_V_minus</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>265</ID>
+		<Name>"+" - корпус</Name>
+		<Description>Проверка изоляции плюса цепей управления</Description>
+		<Type>Button</Type>
+		<value>0</value>
+		<ObjectName>button_V_plus</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>266</ID>
+		<Name>Отключатель ТЭД 1 (ОМ1)</Name>
+		<Description>Отключение тягового электродвигателя 1</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_OM1</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>267</ID>
+		<Name>Отключатель ТЭД 2 (ОМ2)</Name>
+		<Description>Отключение тягового электродвигателя 2</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_OM2</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>268</ID>
+		<Name>Отключатель ТЭД 3 (ОМ3)</Name>
+		<Description>Отключение тягового электродвигателя 3</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_OM3</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>269</ID>
+		<Name>Отключатель ТЭД 4 (ОМ4)</Name>
+		<Description>Отключение тягового электродвигателя 4</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_OM4</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>270</ID>
+		<Name>Отключатель ТЭД 5 (ОМ5)</Name>
+		<Description>Отключение тягового электродвигателя 5</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_OM5</ObjectName>
+	</Control>
+
+<Control>
+		<ID>271</ID>
+		<Name>Отключатель ТЭД 6 (ОМ6)</Name>
+		<Description>Отключение тягового электродвигателя 6</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_OM6</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>272</ID>
+		<Name>Переключатель ПА1</Name>
+		<Description>Переключатель ВВК ПА1</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>VVK_PA1</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>273</ID>
+		<Name>Переключатель ПА2</Name>
+		<Description>Переключатель ВВК ПА2</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>VVK_PA2</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>274</ID>
+		<Name>Переключатель КБ1</Name>
+		<Description>Переключатель кабины управления 1</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>VVK_KB1</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>275</ID>
+		<Name>Переключатель КБ2</Name>
+		<Description>Переключатель кабины управления 2</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>VVK_KB2</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>276</ID>
+		<Name>Разъединитель цепей 1 (РЦ1)</Name>
+		<Description>Разъединитель цепей 1</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>VVK_RC1</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>277</ID>
+		<Name>Разъединитель цепей 2 (РЦ2)</Name>
+		<Description>Разъединитель цепей 2</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<ObjectName>VVK_RC2</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>278</ID>
+		<Name>Число тепловозов</Name>
+		<Description>Переключатель числа тепловозов</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>tumbler_locomotives_count</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>279</ID>
+		<Name>Рубильник АКБ (ВкБ)</Name>
+		<Description>Рубильник аккумуляторной батареи</Description>
+		<Type>Toggle</Type>
+		<value>1</value>
+		<ObjectName>Accum_switch</ObjectName>
+	</Control>
+
+	<!--
+		Сцепки, рукава, концевые краны (общие)
+	-->
+	<Control>
+		<ID>170</ID>
+		<Name>Автоведение</Name>
+		<Description>Включение автоматического ведения</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_F</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>171</ID>
+		<Name>Маневровый режим</Name>
+		<Description>Переключение маневрового/поездного режима</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Tilde</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<!--
+		Команды
+	-->
+	<Control>
+		<ID>180</ID>
+		<Name>Автозапуск</Name>
+		<Description>Запуск процедуры автоматического запуска дизеля</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_R</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+	</Control>
+
+	<Control>
+		<ID>181</ID>
+		<Name>Автоостанов</Name>
+		<Description>Запуск процедуры автоматической остановки дизеля</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_T</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+	</Control>
+
+	<!--
+		Переключение кабин с клавиатуры
+	-->
+	<Control>
+		<ID>230</ID>
+		<Name>Кабина 1</Name>
+		<Description>Переключение на первую кабину</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Minus</KeyName>
+	</Control>
+
+	<Control>
+		<ID>231</ID>
+		<Name>Кабина 2</Name>
+		<Description>Переключение на вторую кабину</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Equals</KeyName>
+	</Control>
+
+	<!--
+		Сцепки, рукава, концевые краны (общие)
+	-->
+	<Control>
+		<ID>200</ID>
+		<Name>Расцепной рычаг передней сцепки</Name>
+		<Description>Расцепить/сцепить (вытащить/вставить) рычаг передней сцепки</Description>
+		<Type>Switcher</Type>
+		<NumPositions>2</NumPositions>
+		<MinValue>-1.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<KeyNameInc>KEY_X</KeyNameInc>
+		<KeyModIncName></KeyModIncName>
+		<KeyNameDec>KEY_X</KeyNameDec>
+		<KeyModDecName>Shift</KeyModDecName>
+	</Control>
+
+	<Control>
+		<ID>201</ID>
+		<Name>Расцепной рычаг задней сцепки</Name>
+		<Description>Расцепить/сцепить (вытащить/вставить) рычаг задней сцепки</Description>
+		<Type>Switcher</Type>
+		<NumPositions>2</NumPositions>
+		<MinValue>-1.0</MinValue>
+		<MaxValue>1.0</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<KeyNameInc>KEY_C</KeyNameInc>
+		<KeyModIncName></KeyModIncName>
+		<KeyNameDec>KEY_C</KeyNameDec>
+		<KeyModDecName>Shift</KeyModDecName>
+	</Control>
+
+	<Control>
+		<ID>214</ID>
+		<Name>Фиксация расцепного рычага передней сцепки</Name>
+		<Description>Зафиксировать/освободить рычаг в расцепленном состоянии</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_X</KeyName>
+		<KeyModOnName>Alt+Shift</KeyModOnName>
+		<KeyModOffName>Alt+Shift</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>215</ID>
+		<Name>Фиксация расцепного рычага задней сцепки</Name>
+		<Description>Зафиксировать/освободить рычаг в расцепленном состоянии</Description>
+		<Type>Toggle</Type>
+		<value>0.0</value>
+		<KeyName>KEY_C</KeyName>
+		<KeyModOnName>Alt+Shift</KeyModOnName>
+		<KeyModOffName>Alt+Shift</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>202</ID>
+		<Name>Концевой кран ТЦ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана магистрали тормозных цилиндров (перед)</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<KeyName>KEY_F10</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>203</ID>
+		<Name>Концевой кран ТЦ назад</Name>
+		<Description>Открытие/закрытие концевого крана магистрали тормозных цилиндров (зад)</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<KeyName>KEY_F11</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>204</ID>
+		<Name>Рукав ТЦ вперёд</Name>
+		<Description>Соединение/разъединение рукава магистрали тормозных цилиндров (перед)</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F9</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F9</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+	</Control>
+
+	<Control>
+		<ID>205</ID>
+		<Name>Рукав ТЦ назад</Name>
+		<Description>Соединение/разъединение рукава магистрали тормозных цилиндров (зад)</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F12</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F12</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+	</Control>
+
+	<Control>
+		<ID>206</ID>
+		<Name>Концевой кран ПМ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана питательной магистрали (перед)</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<KeyName>KEY_F6</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>207</ID>
+		<Name>Концевой кран ПМ назад</Name>
+		<Description>Открытие/закрытие концевого крана питательной магистрали (зад)</Description>
+<Type>Toggle</Type>
+		<value>2</value>
+		<KeyName>KEY_F12</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>208</ID>
+		<Name>Рукав ПМ вперёд</Name>
+		<Description>Соединение/разъединение рукава питательной магистрали (перед)</Description>
+<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F5</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F5</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>FL_fwd_Head_R1</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>209</ID>
+		<Name>Рукав ПМ назад</Name>
+		<Description>Соединение/разъединение рукава питательной магистрали (зад)</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F8</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F8</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>FL_bwd_Head_R1</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>210</ID>
+		<Name>Концевой кран ТМ вперёд</Name>
+		<Description>Открытие/закрытие концевого крана тормозной магистрали (перед)</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<KeyName>KEY_F2</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>211</ID>
+		<Name>Концевой кран ТМ назад</Name>
+		<Description>Открытие/закрытие концевого крана тормозной магистрали (зад)</Description>
+		<Type>Toggle</Type>
+		<value>0</value>
+		<KeyName>KEY_F3</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+	</Control>
+
+	<Control>
+		<ID>212</ID>
+		<Name>Рукав ТМ вперёд</Name>
+		<Description>Соединение/разъединение рукава тормозной магистрали (перед)</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F1</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F1</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>BP_fwd_Head_369A</ObjectName>
+	</Control>
+
+	<Control>
+		<ID>213</ID>
+		<Name>Рукав ТМ назад</Name>
+		<Description>Соединение/разъединение рукава тормозной магистрали (зад)</Description>
+		<Type>Switcher</Type>
+		<NumPositions>3</NumPositions>
+		<MinValue>0</MinValue>
+		<MaxValue>2</MaxValue>
+		<value>1.0</value>
+		<SpringReturnLow>0</SpringReturnLow>
+		<SpringReturnHigh>2</SpringReturnHigh>
+		<KeyNameInc>KEY_F4</KeyNameInc>
+		<KeyModIncName>Shift</KeyModIncName>
+		<KeyNameDec>KEY_F4</KeyNameDec>
+		<KeyModDecName>Ctrl</KeyModDecName>
+		<ObjectName>BP_bwd_Head_369A</ObjectName>
+	</Control>
+
+	<!--
+		Песок
+	-->
+	<Control>
+		<ID>220</ID>
+		<Name>Пескоподача</Name>
+		<Description>Подача песка под колёса</Description>
+		<Type>Button</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_Delete</KeyName>
+		<ObjectNameCab1>Cab1_button_sandbox</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_button_sandbox</ObjectNameCab2>
+	</Control>
+
+	<!-- МАШИННОЕ ОТДЕЛЕНИЕ -->
+	<Control>
+		<ID>240</ID>
+		<Name>Штора ВВК</Name>
+		<Description>Открыть штору аппаратной камеры</Description>
+		<Type>Toggle</Type>
+		<value>0</value>		
+		<ObjectName>VVK_blind_door_Handle</ObjectName>
+		<PositionsNames>Закрыто,Открыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>		
+	</Control>
+
+	<Control>
+		<ID>241</ID>
+		<Name>Дверь ВВК</Name>
+		<Description>Открыть дверь аппаратной камеры</Description>
+		<Type>Toggle</Type>
+		<value>0</value>		
+		<ObjectName>VVK_door_Handle</ObjectName>
+		<PositionsNames>Закрыто,Открыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>		
+	</Control>
+
+	<Control>
+		<ID>280</ID>
+		<Name>Дверь кабины 1</Name>
+		<Description>Открыть дверь кабины 1</Description>
+		<Type>Toggle</Type>
+		<value>0</value>		
+		<ObjectName>Cabine1_door_handle</ObjectName>
+		<PositionsNames>Закрыто,Открыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>		
+	</Control>
+
+	<Control>
+		<ID>281</ID>
+		<Name>Дверь кабины 2</Name>
+		<Description>Открыть дверь кабины 2</Description>
+		<Type>Toggle</Type>
+		<value>0</value>		
+		<ObjectName>Cabine2_door_handle</ObjectName>
+		<PositionsNames>Закрыто,Открыто</PositionsNames>
+		<ActionNames>Закрыть,Открыть</ActionNames>		
+	</Control>
+
+	<Control>
+		<ID>282</ID>
+		<Name>Тумблер "Электрокалорифер"</Name>
+		<Description>Включение электрокалорифера</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_heater</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_heater</ObjectNameCab2>
+	</Control>	
+
+	<Control>
+		<ID>283</ID>
+		<Name>АЗВ вентиляции кабины (АВ 12)</Name>
+		<Description>Включение вентиляции кабины</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_AZV_ventilation</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_AZV_ventilation</ObjectNameCab2>
+	</Control>	
+
+	<Control>
+		<ID>284</ID>
+		<Name>Регулятор подсветки приборов</Name>
+		<Description>Регулировка яркости подсветки приборов кабины 1</Description>
+		<Type>Axis</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<Speed>2.0</Speed>
+		<MinValue>0</MinValue>
+		<MaxValue>1</MaxValue>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>Cab1_gauges_light_regulator</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_gauges_light_regulator</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>285</ID>
+		<Name>Регулятор подсветки расписания</Name>
+		<Description>Регулировка яркости подсветки расписания кабины</Description>
+		<Type>Axis</Type>
+		<value1>1.0</value1>
+		<value2>1.0</value2>
+		<Speed>2.0</Speed>
+		<MinValue>0</MinValue>
+		<MaxValue>1</MaxValue>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>Cab1_timetable_light_regulator</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_timetable_light_regulator</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>286</ID>
+		<Name>Тумблер освещения кабины</Name>
+		<Description>Тумблер освещения кабины</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<KeyName>KEY_K</KeyName>
+		<KeyModOnName>Shift</KeyModOnName>
+		<KeyModOffName>Ctrl</KeyModOffName>
+		<ObjectNameCab1>Cab1_tumbler_cabine_light</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_cabine_light</ObjectNameCab2>
+	</Control>
+
+	<!-- ТУМБЛЕРЫ ПУЛЬТА -->
+	<Control>
+		<ID>287</ID>
+		<Name>Манометры, термометры (Тб 21)</Name>
+		<Description>Вкл/выкл питания манометров и термометров воды, масла и топлива</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_gauges_power</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_gauges_power</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>288</ID>
+		<Name>Радио КВ</Name>
+		<Description>Вкл/выкл радиостанции КВ</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_radio_KV</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_radio_KV</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>289</ID>
+		<Name>Радио УКВ</Name>
+		<Description>Вкл/выкл радиостанции УКВ</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_radio_UKV</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_radio_UKV</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>290</ID>
+		<Name>Частота АЛСН</Name>
+		<Description>Переключатель частот АЛСН</Description>
+		<Type>Toggle</Type>
+		<value1>0</value1>
+		<value2>0</value2>
+		<ObjectNameCab1>Cab1_tumbler_ALSN_freq</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_tumbler_ALSN_freq</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>300</ID>
+		<Name>Регулятор стеклоочистителя машиниста</Name>
+		<Description>Регулировка скорости стеклоочистителя со стороны машиниста</Description>
+		<Type>Axis</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<Speed>2.0</Speed>
+		<MinValue>0</MinValue>
+		<MaxValue>1</MaxValue>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>Cab1_wiper_regulator</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_wiper_regulator</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>301</ID>
+		<Name>Регулятор стеклоочистителя помощника</Name>
+		<Description>Регулировка скорости стеклоочистителя со стороны помощника</Description>
+		<Type>Axis</Type>
+		<value1>0.0</value1>
+		<value2>0.0</value2>
+		<Speed>2.0</Speed>
+		<MinValue>0</MinValue>
+		<MaxValue>1</MaxValue>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectNameCab1>Cab1_wiper_regulator_pom</ObjectNameCab1>
+		<ObjectNameCab2>Cab2_wiper_regulator_pom</ObjectNameCab2>
+	</Control>
+
+	<Control>
+		<ID>302</ID>
+		<Name>Маховик ручного тормоза</Name>
+		<Description>Стояночный (ручной) тормоз</Description>
+		<Type>Axis</Type>
+		<value>0.0</value>
+		<Speed>0.125</Speed>
+		<MinValue>0</MinValue>
+		<MaxValue>1</MaxValue>
+		<IncButtonName>RIGHT_BUTTON</IncButtonName>
+		<DecButtonName>LEFT_BUTTON</DecButtonName>
+		<ObjectName>Handbrake_wheel</ObjectName>
+	</Control>
+
+</Config>

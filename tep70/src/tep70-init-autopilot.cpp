@@ -1,4 +1,5 @@
 #include    <tep70.h>
+#include    <tep70-controls.h>
 
 #include    <core/load_module.h>
 
@@ -23,11 +24,6 @@ void TEP70::initAutopilot(const QString& modules_dir,
             autopilot->setVehicleIndex(model_idx);
             autopilot->read_config(autopilot_config_name, custom_cfg_dir);
             autopilot->initAutoBrakeControl(autopilot_config_name, custom_cfg_dir);
-            autopilot_switcher[cab_idx].setKeyModifierOn(MODIFIER_OnlyAlt);
-            autopilot_switcher[cab_idx].setKeySymbolOn(KEY_F);
-            autopilot_switcher[cab_idx].setKeyModifierOff(MODIFIER_OnlyAlt);
-            autopilot_switcher[cab_idx].setKeySymbolOff(KEY_F);
-            autopilot_switcher[cab_idx].setControl(&pressed_keys);
 
             auto_feedback[cab_idx] = new tep70_feedback_t();
             autopilot->setFeedback(auto_feedback[cab_idx]);
@@ -75,18 +71,24 @@ void TEP70::prepareCabineForAutopilot(int my_cab_idx, int other_cab_idx)
     // В нашей кабине
 
     // включаем ЭПТ
-    if (!epb_control->stateReleaseLamp())
+    if (!epb_control[my_cab_idx]->stateReleaseLamp())
     {
         azv_ept_power[my_cab_idx].set();
         azv_ept_on[my_cab_idx].set();
+        initClientInputSignal(my_cab_idx, CTRL_AZV_EPT_POWER, 1.0f);
+        initClientInputSignal(my_cab_idx, CTRL_AZV_EPT_ON, 1.0f);
     }
 
     tumbler_bufferliht_L[my_cab_idx].setPosition(2);
     tumbler_bufferliht_R[my_cab_idx].setPosition(2);
     azv_spotlight_high[my_cab_idx].set();
+    initClientInputSignal(my_cab_idx, CTRL_TUMBLER_BUFFERLIGHT_L, 2.0f);
+    initClientInputSignal(my_cab_idx, CTRL_TUMBLER_BUFFERLIGHT_R, 2.0f);
+    initClientInputSignal(my_cab_idx, CTRL_AZV_SPOTLIGHT_HIGH, 1.0f);
 
     // В другой кабине
     tumbler_bufferliht_L[other_cab_idx].setPosition(2);
+    initClientInputSignal(other_cab_idx, CTRL_TUMBLER_BUFFERLIGHT_L, 2.0f);
 }
 
 //------------------------------------------------------------------------------
@@ -96,20 +98,12 @@ void TEP70::OnAutopilot()
 {
     Vehicle::OnAutopilot();
 
-    // Делаем автозапуск
-    if (km[CAB1]->isReversHandle())
-    {
-        initAutostartProgram(CAB1);
-        //autopilot_switcher[CAB1].set();
-    }
+    int cabi_idx = checkActiveCabine();
 
-    if (km[CAB2]->isReversHandle())
+    if (initAutostartProgram(cabi_idx))
     {
-        initAutostartProgram(CAB2);
-        //autopilot_switcher[CAB2].set();
+        autoStartTimer->start();
     }
-
-    autoStartTimer->start();
 }
 
 //------------------------------------------------------------------------------

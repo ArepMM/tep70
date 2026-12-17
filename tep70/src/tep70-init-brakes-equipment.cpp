@@ -50,11 +50,17 @@ void TEP70::initBrakesEquipment(const QString &modules_dir, const QString &custo
     // Рукава тормозной магистрали
     hose_bp_fwd = LOAD_MODULE(PneumoHoseEPB,
         modules_dir + QDir::separator() + "hose369a");
+    hose_bp_fwd->setCustomConfigDir(config_dir);
     hose_bp_fwd->read_config("pneumo-hose-BP369a-loco");
     forward_connectors.push_back(hose_bp_fwd);
 
     hose_bp_bwd = LOAD_MODULE(PneumoHoseEPB,
         modules_dir + QDir::separator() + "hose369a");
+    hose_bp_bwd->setCustomConfigDir(config_dir);
     hose_bp_bwd->read_config("pneumo-hose-BP369a-loco");
-    backward_connectors.push_back(hose_bp_bwd);
+    backward_connectors.push_back(hose_bp_bwd);    
+
+    // Привод ручного тормоза
+    handbrake_actor = new HandbrakeActor;
+    handbrake_actor->read_config("handbrake-actor", custom_cfg_dir);    
 }

@@ -5,7 +5,11 @@
 //------------------------------------------------------------------------------
 void TEP70::stepControlCircuit(const double& t, const double& dt)
 {
-    Ucc = max(battery->getVoltage(), starter_generator->getVoltage() * static_cast<double>(krn->getContactState(1)));
+    U_bat = battery->getVoltage() * static_cast<float>(accum_switch.getState());
+
+    Ucc = max(U_bat, starter_generator->getVoltage() * static_cast<double>(krn->getContactState(1)));
+
+    power_level = static_cast<float>(Ucc / 110.0);
 
     // Расчитываем ток, потребляемый цепями управления
     Icc = kontaktor_fuel_pump->getCurrent() +
@@ -34,24 +38,46 @@ void TEP70::stepControlCircuit(const double& t, const double& dt)
 
     battery->setChargeVoltage(starter_generator->getVoltage());
     battery->setStarterCurrent(starter_generator->getAncorCurrent());
-    battery->setLoadCurrent(Icc);
+
+    // Правим снаружи баг в батарее, стартерный ток не влияет на напряжение
+    battery->setLoadCurrent(Icc + pf(starter_generator->getAncorCurrent()));
+
     battery->step(t, dt);
 
-    // Определяем состояни цепи контактора топливного насоса (КТН)
-    bool is_AB4_on = azv_fuel_pump[CAB1].getState()  ||
-                     azv_fuel_pump[CAB2].getState();
+    // Переключатель КБ1
+    KB1_switch->setState(vvk_sw[VVK_KB1].getState());
+    KB1_switch->step(t, dt);
 
-    bool is_KTH_on = is_AB4_on &&
+    // Переключатель КБ2
+    KB2_switch->setState(vvk_sw[VVK_KB2].getState());
+    KB2_switch->step(t, dt);
+
+    // Определяем состояни цепи контактора топливного насоса (КТН)
+
+    // Питание от автомата АВ4 в кабине 1 (с учетом шунтировки от Кн4)
+    is_AB4_CAB1_on = (KB1_switch->getContactState(KB1_CONTACT_CAB1_K2_AB4) || keep_fuel_pump_button.getState())
+                          && azv_fuel_pump[CAB1].getState();
+
+    // Питание от автомата АВ4 в кабине 2 (с учетом шунтировки от Кн4)
+    is_AB4_CAB2_on = (KB1_switch->getContactState(KB1_CONTACT_CAB2_K10_AB4) || keep_fuel_pump_button.getState())
+                          && azv_fuel_pump[CAB2].getState();
+
+
+    bool is_KTH_on = (is_AB4_CAB1_on || is_AB4_CAB2_on) &&
                      tumbler_disel_stop[CAB1].getState() &&
                      tumbler_disel_stop[CAB2].getState() &&
-                     ru6->getContactState(1);
+                     (ru6->getContactState(1) || reserved_fuel_pump.getState());
 
-    kontaktor_fuel_pump->setVoltage(Ucc * static_cast<double>(is_KTH_on));
+    kontaktor_fuel_pump->setVoltage(Ucc * static_cast<double>(is_KTH_on && azv_fuel_pump_vvk.getState()));
     kontaktor_fuel_pump->step(t, dt);
 
+    // Питание от автомата АВ2
+    is_AB2_CAB1_on = KB1_switch->getContactState(KB1_CONTACT_CAB1_K4_AB2) && azv_common_control[CAB1].getState();
+    is_AB2_CAB2_on = KB1_switch->getContactState(KB1_CONTACT_CAB2_K12_AB2) && azv_common_control[CAB2].getState();
+
     // Состояние цепи кнопки "Пуск дизеля"
-    bool is_1017 = (cabine_switcher->isCabine1() && azv_common_control[CAB1].getState() && km[CAB1]->isZero()) ||
-                   (cabine_switcher->isCabine2() && azv_common_control[CAB2].getState() && km[CAB2]->isZero());
+    bool is_1017 = (is_AB2_CAB1_on && KB1_switch->getContactState(KB1_CONTACT_CAB1_K6) && km[CAB1]->isZero()) ||
+                   (is_AB2_CAB2_on && KB1_switch->getContactState(KB1_CONTACT_CAB2_K14) && km[CAB2]->isZero());
 
     bool is_diser_start_ON = button_disel_start[CAB1].getState() || button_disel_start[CAB2].getState();
 
@@ -75,7 +101,12 @@ void TEP70::stepControlCircuit(const double& t, const double& dt)
                           ru6->getContactState(3) &&
                           ru15->getContactState(2);
 
-    kontaktor_oil_pump->setVoltage(Ucc * static_cast<double>(is_KMH_on_start || is_KMN_on_stop));
+    // Цепь ручной прокачки масла от тумблера в аппаратной камере
+    bool is_KMN_manual_on = is_1017 &&
+                            ru42->getContactState(2) &&
+                            ru15->getContactState(3) && manual_fuel_pumping.getState();
+
+    kontaktor_oil_pump->setVoltage(Ucc * static_cast<double>(is_KMH_on_start || is_KMN_on_stop || is_KMN_manual_on));
     kontaktor_oil_pump->step(t, dt);
 
     // Состояние цепи реле времени РВ3 (задает время предпусковой прокачки)
@@ -88,7 +119,7 @@ void TEP70::stepControlCircuit(const double& t, const double& dt)
     bool is_RDM4_on = static_cast<bool>(hs_p(disel->getOilPressure() - 0.05));
 
 
-    bool is_MV6_on = is_AB4_on &&
+    bool is_MV6_on = (is_AB4_CAB1_on || is_AB4_CAB2_on) &&
                      tumbler_disel_stop[CAB1].getState() &&
                      tumbler_disel_stop[CAB2].getState() &&
                     (ru8->getContactState(1) || is_RDM4_on);
@@ -123,16 +154,10 @@ void TEP70::stepControlCircuit(const double& t, const double& dt)
 
     bool is_VTN_on = ru6->getContactState(0) &&
                      ru4->getContactState(0) &&
-                     kvg->getContactState(1);
+                     kvg->getContactState(KVG_VTN_OFF);
 
     vtn->setVoltage(Ucc * static_cast<double>(is_VTN_on));
-    vtn->step(t, dt);
-
-    bool is_RU4_on = (cabine_switcher->isCabine1() && km[CAB1]->isMoreFirst()) ||
-                     (cabine_switcher->isCabine2() && km[CAB2]->isMoreFirst());
-
-    ru4->setVoltage(Ucc * static_cast<double>(is_RU4_on));
-    ru4->step(t, dt);
+    vtn->step(t, dt);    
 
     ru42->setVoltage(Ucc * static_cast<double>(is_RU6_on));
     ru42->step(t, dt);

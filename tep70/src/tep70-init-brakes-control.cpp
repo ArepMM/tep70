@@ -49,10 +49,52 @@ void TEP70::initBrakesControl(const QString &modules_dir, const QString &custom_
 
     // Рукава магистрали тормозных цилиндров
     hose_bc_fwd = new PneumoHose();
+    hose_bc_fwd->setCustomConfigDir(config_dir);
     hose_bc_fwd->read_config("pneumo-hose-BC");
-    forward_connectors.push_back(hose_bc_fwd);
+    forward_connectors.push_back(hose_bc_fwd);    
 
     hose_bc_bwd = new PneumoHose();
+    hose_bc_bwd->setCustomConfigDir(config_dir);
     hose_bc_bwd->read_config("pneumo-hose-BC");
-    backward_connectors.push_back(hose_bc_bwd);
+    backward_connectors.push_back(hose_bc_bwd);    
+
+    // Вентиль отпуска тормозов ВТ1 (нормально открытый)
+    vt1 = new ElectroPneumaticValve;
+    vt1->read_config("vt1", custom_cfg_dir);
+
+    // Переключательный клапан ПК4
+    pk4 = new SwitchingValve;
+    pk4->read_config("zpk", custom_cfg_dir);
+
+    // Редуктор РЕД1 на 0.6 МПа
+    redc1 = new PneumoReducer;
+    redc1->read_config("redc1", custom_cfg_dir);
+
+    rs3 = new Reservoir(0.078);
+    rs3->setLeakCoeff(3e-6);
+
+    vt2 = new ElectroPneumaticValve;
+    vt2->read_config("vt2", custom_cfg_dir);
+
+    vt3 = new ElectroPneumaticValve;
+    vt3->read_config("vt3", custom_cfg_dir);
+
+    // Редуктор РЕД1 на 0.2 МПа
+    redc3 = new PneumoReducer;
+    redc3->read_config("redc3", custom_cfg_dir);
+
+    // Переключательный клапан ПК3
+    pk3 = new SwitchingValve;
+    pk3->read_config("zpk", custom_cfg_dir);
+
+    // Редуктор давления ЭТ от вентиля ВТ3. В схеме теплвоза его нет
+    redc_emrg = new PneumoReducer;
+    redc_emrg->read_config("redc_emrg", custom_cfg_dir);
+
+    // Редуктор РЕД2 на 0.6 МПа
+    redc2 = new PneumoReducer;
+    redc2->read_config("redc2", custom_cfg_dir);
+
+    rs4 = new Reservoir(0.078);
+    rs4->setLeakCoeff(3e-6);
 }

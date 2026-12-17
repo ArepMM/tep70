@@ -152,7 +152,8 @@ enum
     CAB1_BUTTON_RBP = 97,
 
     CAB1_EMERGENCY_STOP = 98,
-    // 99 - резерв
+    // Тумблер ПСС (декоративный, не влияет на схему)
+    CAB1_TUMBLER_PSS = 99,
 
     // Кабина 2
     // Освещение
@@ -281,7 +282,8 @@ enum
     CAB2_BUTTON_RBP = 197,
 
     CAB2_EMERGENCY_STOP = 198,
-    // 199 - резерв
+    // Тумблер ПСС (декоративный, не влияет на схему)
+    CAB2_TUMBLER_PSS = 199,
 
 
     // Озвучка
@@ -476,6 +478,242 @@ enum
 
     // Песочница
     SOUND_SAND_DELIVERY = 363,
+
+    // Кнопки пульта помощника
+    CAB1_BUTTON_WHISTLE_POM = 364,
+    CAB1_BUTTON_TIFON_POM = 365,
+    CAB2_BUTTON_WHISTLE_POM = 366,
+    CAB2_BUTTON_TIFON_POM = 367,
+
+    // Звук тумблера ПСС (декоративный)
+    CAB1_SOUND_TUMBLER_PSS = 368,
+    CAB2_SOUND_TUMBLER_PSS = 369,
+
+    VVK_BLINDS_DOOR_ACTION = 370,
+    VVK_DOOR_ACTION = 371,
+
+    // Анимация положения АЗВ компрессора
+    AZV_MOTOR_COMPRESSOR_POS = 372,
+
+    // Анимации положения АЗВ ВВК
+    AZV_BUFFER_LIGHTS_POS     = 373,
+    AZV_CONTROL_CIRCUIT_POS   = 374,
+    AZV_DISEL_LIGHT_POS       = 375,
+    AZV_EPK_POWER_MINUS_POS   = 376,
+    AZV_EPK_POWER_PLUS_POS    = 377,
+    AZV_FIRE_ALARM_POS        = 378,
+    AZV_FUEL_PUMP_POS         = 379,
+    AZV_HEATER_POS            = 380,
+    AZV_SOCKETS_POWER_POS     = 381,
+    AZV_SOCKETS_POWER_2_POS   = 382,
+    AZV_TROLLEYS_LIGHT_POS    = 383,
+    AZV_VVK_LIGHT_POS         = 384,
+    AZV_WATCH_DISEL_LIGHT_POS = 385,
+
+    // Звуки АЗВ ВВК
+    SOUND_AZV_BUFFER_LIGHTS     = 386,
+    SOUND_AZV_CONTROL_CIRCUIT   = 387,
+    SOUND_AZV_DISEL_LIGHT       = 388,
+    SOUND_AZV_EPK_POWER_MINUS   = 389,
+    SOUND_AZV_EPK_POWER_PLUS    = 390,
+    SOUND_AZV_FIRE_ALARM        = 391,
+    SOUND_AZV_FUEL_PUMP_VVK     = 392,
+    SOUND_AZV_HEATER            = 393,
+    SOUND_AZV_SOCKETS_POWER     = 394,
+    SOUND_AZV_SOCKETS_POWER_2   = 395,
+    SOUND_AZV_TROLLEYS_LIGHT    = 396,
+    SOUND_AZV_VVK_LIGHT         = 397,
+    SOUND_AZV_WATCH_DISEL_LIGHT = 398,
+
+    // Позиции органов панели ВВК
+    VVK_EDT_TUMBLER_POS         = 399,
+    VVK_SHUNTING_TUMBLER_POS    = 400,
+    VVK_MANUAL_FUEL_PUMP_POS    = 401,
+    VVK_RESERVED_FUEL_PUMP_POS  = 402,
+    VVK_AUTOSTOP_TUMBLER_POS    = 403,
+    VVK_ISOLATION_CHECK_POS     = 404,
+    VVK_FOUND_GROUND_SWITCH_POS = 405,
+    VVK_GROUND_RELAY_BUTTON_POS = 406,
+    VVK_KEEP_FUEL_PUMP_BUTTON_POS = 407,    
+
+    // Звуки органов панели ВВК (без кнопок)
+    SOUND_VVK_EDT_TUMBLER       = 408,
+    SOUND_VVK_SHUNTING_TUMBLER  = 409,
+    SOUND_VVK_MANUAL_FUEL_PUMP  = 410,
+    SOUND_VVK_RESERVED_FUEL_PUMP = 411,
+    SOUND_VVK_AUTOSTOP_TUMBLER  = 412,
+    SOUND_VVK_ISOLATION_CHECK   = 413,
+    SOUND_VVK_FOUND_GROUND_SWITCH = 414,
+
+    VVK_V_MINUS_BUTTON_POS        = 415,
+    VVK_V_PLUS_BUTTON_POS         = 416,
+
+    // Позиции тумблеров ОМ
+    TUMBLER_OM1_POS = 417,
+    TUMBLER_OM2_POS = 418,
+    TUMBLER_OM3_POS = 419,
+    TUMBLER_OM4_POS = 420,
+    TUMBLER_OM5_POS = 421,
+    TUMBLER_OM6_POS = 422,
+
+    // Звуки тумблеров ОМ
+    SOUND_TUMBLER_OM1 = 423,
+    SOUND_TUMBLER_OM2 = 424,
+    SOUND_TUMBLER_OM3 = 425,
+    SOUND_TUMBLER_OM4 = 426,
+    SOUND_TUMBLER_OM5 = 427,
+    SOUND_TUMBLER_OM6 = 428,
+
+    // Позиции переключателей ВВК
+    VVK_SW_PA1_POS = 429,
+    VVK_SW_PA2_POS = 430,
+    VVK_SW_KB1_POS = 431,
+    VVK_SW_KB2_POS = 432,
+    VVK_SW_RC1_POS = 433,
+    VVK_SW_RC2_POS = 434,
+
+    // Звуки переключателей ВВК
+    SOUND_VVK_SW_PA1 = 435,
+    SOUND_VVK_SW_PA2 = 436,
+    SOUND_VVK_SW_KB1 = 437,
+    SOUND_VVK_SW_KB2 = 438,
+    SOUND_VVK_SW_RC1 = 439,
+    SOUND_VVK_SW_RC2 = 440,
+
+    // Позиция тумблера числа тепловозов
+    TUMBLER_LOCO_COUNT_POS = 441,
+
+    // Звук тумблера числа тепловозов
+    SOUND_TUMBLER_LOCO_COUNT = 442,
+
+    // Позиция рубильника АКБ
+    ACCUM_SWITCH_POS = 443,
+
+    // Звук рубильника АКБ
+    SOUND_ACCUM_SWITCH = 444,
+
+    CABINE1_DOOR_ACTION = 445,
+    CABINE2_DOOR_ACTION = 446,
+
+    // Позиции тумблеров отопления
+    CAB1_TUMBLER_HEATER_POS = 447,
+    CAB2_TUMBLER_HEATER_POS = 448,
+
+    // Позиции АЗВ вентиляции
+    CAB1_AZV_VENT_POS = 449,
+    CAB2_AZV_VENT_POS = 450,
+
+    // Звуки тумблеров отопления
+    SOUND_CAB1_TUMBLER_HEATER = 451,
+    SOUND_CAB2_TUMBLER_HEATER = 452,
+
+    // Звуки АЗВ вентиляции
+    SOUND_CAB1_AZV_VENT = 453,
+    SOUND_CAB2_AZV_VENT = 454,
+
+    // Позиции регуляторов подсветки приборов
+    CAB1_GAUGES_LIGHT_POS = 455,
+    CAB2_GAUGES_LIGHT_POS = 456,
+
+    // Позиции регуляторов подсветки расписания
+    CAB1_TIMETABLE_LIGHT_POS = 457,
+    CAB2_TIMETABLE_LIGHT_POS = 458,
+
+    // Позиции тумблеров освещения кабины (собственная анимация)
+    CAB1_TUMBLER_CABINE_LIGHT_POS = 459,
+    CAB2_TUMBLER_CABINE_LIGHT_POS = 460,
+
+    // Звуки тумблеров освещения кабины
+    SOUND_CAB1_TUMBLER_CABINE_LIGHT = 461,
+    SOUND_CAB2_TUMBLER_CABINE_LIGHT = 462,
+
+    TOP_BLINDS_ACTION = 463,
+    EDT_BLINDS_ACTION = 464,
+
+    WATER_BLINDS_ACTION = 465,
+    OIL_BLINDS_ACTION = 466,
+
+    // Звуки жалюзи
+    SOUND_WATER_BLINDS_OPEN = 467,
+    SOUND_WATER_BLINDS_CLOSE = 468,
+    SOUND_OIL_BLINDS_OPEN = 469,
+    SOUND_OIL_BLINDS_CLOSE = 470,
+    SOUND_TOP_BLINDS_OPEN = 471,
+    SOUND_TOP_BLINDS_CLOSE = 472,
+
+    // Вращение вентиляторов охлаждения
+    COOLER_FAN_HOT_ROTATION = 473,
+    COOLER_FAN_COLD_ROTATION = 474,
+
+    // Тумблеры пульта (новые)
+    CAB1_TUMBLER_GAUGES_POWER = 475,
+    CAB2_TUMBLER_GAUGES_POWER = 476,
+    CAB1_TUMBLER_RADIO_KV = 477,
+    CAB2_TUMBLER_RADIO_KV = 478,
+    CAB1_TUMBLER_RADIO_UKV = 479,
+    CAB2_TUMBLER_RADIO_UKV = 480,
+    CAB1_TUMBLER_ALSN_FREQ = 481,
+    CAB2_TUMBLER_ALSN_FREQ = 482,
+
+    // Звуки тумблеров пульта
+    SOUND_CAB1_TUMBLER_GAUGES_POWER = 483,
+    SOUND_CAB2_TUMBLER_GAUGES_POWER = 484,
+    SOUND_CAB1_TUMBLER_RADIO_KV = 485,
+    SOUND_CAB2_TUMBLER_RADIO_KV = 486,
+    SOUND_CAB1_TUMBLER_RADIO_UKV = 487,
+    SOUND_CAB2_TUMBLER_RADIO_UKV = 488,
+    SOUND_CAB1_TUMBLER_ALSN_FREQ = 489,
+    SOUND_CAB2_TUMBLER_ALSN_FREQ = 490,
+
+    // Кнопки пульта
+    CAB1_BUTTON_MANEUVER = 491,
+    CAB2_BUTTON_MANEUVER = 492,
+    CAB1_BUTTON_SVISTOK_MANEUVER = 493,
+    CAB2_BUTTON_SVISTOK_MANEUVER = 494,
+
+    // Звуки кнопок пульта
+    SOUND_CAB1_BUTTON_MANEUVER = 495,
+    SOUND_CAB2_BUTTON_MANEUVER = 496,
+    SOUND_CAB1_BUTTON_SVISTOK_MANEUVER = 497,
+    SOUND_CAB2_BUTTON_SVISTOK_MANEUVER = 498,
+
+    // Кнопки новые
+    CAB1_BUTTON_CALL_DRIVER_ASSISTANT = 499,
+    CAB2_BUTTON_CALL_DRIVER_ASSISTANT = 500,
+    CAB1_BUTTON_CHECK_EDT = 501,
+    CAB2_BUTTON_CHECK_EDT = 502,
+    CAB1_BUTTON_CHECK_FIRE_ALARM = 503,
+    CAB2_BUTTON_CHECK_FIRE_ALARM = 504,
+    CAB1_BUTTON_FIND_TROUBLES = 505,
+    CAB2_BUTTON_FIND_TROUBLES = 506,
+    CAB1_RESET_SET_PROTECTIONS = 507,
+    CAB2_RESET_SET_PROTECTIONS = 508,
+    CAB1_BUTTON_EMPTY1 = 509,
+    CAB2_BUTTON_EMPTY1 = 510,
+    CAB1_BUTTON_EMPTY2 = 511,
+    CAB2_BUTTON_EMPTY2 = 512,
+
+    // Положение регулятора стеклоочистителя машиниста
+    CAB1_WIPER_REGULATOR_POS = 513,
+    CAB2_WIPER_REGULATOR_POS = 514,
+
+    // Положение регулятора стеклоочистителя помощника
+    CAB1_WIPER_REGULATOR_POM_POS = 515,
+    CAB2_WIPER_REGULATOR_POM_POS = 516,
+
+    // Положение маховика ручного тормоза
+    HANDBRAKE_POS = 517,
+
+    // Освещение тележек
+    TROLLEY_LIGHT = 518,
+
+    // Звук вентиляторов холодильника
+    SOUND_COOLER_FAN_HOT = 519,
+    SOUND_COOLER_FAN_COLD = 520,
+
+    // Звук жалюзи ЭДТ
+    SOUND_EDT_BLINDS_OPEN = 521,
+    SOUND_EDT_BLINDS_CLOSE = 522,
 
     SIGNALS_NUM_TOTAL
 /*
