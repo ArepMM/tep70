@@ -715,364 +715,58 @@ enum
     SOUND_EDT_BLINDS_OPEN = 521,
     SOUND_EDT_BLINDS_CLOSE = 522,
 
+
+    // Рукава питательной магистрали
+    HOSE_FL_FWD_ANGLE_SIDE = 523,   ///< Поворот переднего рукава ПМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_FL_FWD_ANGLE_DOWN = 524,   ///< Поворот переднего рукава ПМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_FL_FWD_ANGLE_HEAD_UP = 525,///< Поворот передней соединительной головки ПМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_FL_FWD_STATE = 526,   ///< Рукоятка переднего концевого крана ПМ
+
+    HOSE_FL_BWD_ANGLE_SIDE = 527,   ///< Поворот заднего рукава ПМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_FL_BWD_ANGLE_DOWN = 528,   ///< Поворот заднего рукава ПМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_FL_BWD_ANGLE_HEAD_UP = 529,///< Поворот задней соединительной головки ПМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_FL_BWD_STATE = 530,   ///< Рукоятка заднего концевого крана ПМ
+
+    // Рукава тормозной магистрали
+    HOSE_BP_FWD_ANGLE_SIDE = 531,   ///< Поворот переднего рукава ТМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BP_FWD_ANGLE_DOWN = 532,   ///< Поворот переднего рукава ТМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BP_FWD_ANGLE_HEAD_UP = 533,///< Поворот передней соединительной головки ТМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BP_FWD_STATE = 534,   ///< Рукоятка переднего концевого крана ТМ
+    HOSE_BP_FWD_HOLDER_STATE = 535, ///< Рукоятка переднего кронштейна ТМ
+    HOSE_BP_FWD_SLOPE_STATE = 536,  ///< Боковой изгиб переднего рукава ТМ к кронштейну
+
+    HOSE_BP_BWD_ANGLE_SIDE = 537,   ///< Поворот заднего рукава ТМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BP_BWD_ANGLE_DOWN = 538,   ///< Поворот заднего рукава ТМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BP_BWD_ANGLE_HEAD_UP = 539,///< Поворот задней соединительной головки ТМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BP_BWD_STATE = 540,   ///< Рукоятка заднего концевого крана ТМ
+    HOSE_BP_BWD_HOLDER_STATE = 541, ///< Рукоятка заднего кронштейна ТМ
+    HOSE_BP_BWD_SLOPE_STATE = 542,  ///< Боковой изгиб заднего рукава ТМ к кронштейну
+
+    // На грузовом вл60к рукава магистрали тормозных цилиндров
+    HOSE_BC_FWD_ANGLE_SIDE = 543,   ///< Поворот переднего рукава ТЦ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BC_FWD_ANGLE_DOWN = 544,   ///< Поворот переднего рукава ТЦ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BC_FWD_ANGLE_HEAD_UP = 545,///< Поворот передней соединительной головки ТЦ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BC_FWD_STATE = 546,   ///< Рукоятка переднего концевого крана ТЦ
+
+    HOSE_BC_BWD_ANGLE_SIDE = 547,   ///< Поворот заднего рукава ТЦ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BC_BWD_ANGLE_DOWN = 548,   ///< Поворот заднего рукава ТЦ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BC_BWD_ANGLE_HEAD_UP = 549,///< Поворот задней соединительной головки ТЦ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BC_BWD_STATE = 550,   ///< Рукоятка заднего концевого крана ТЦ
+
+    COUPLING_FWD_OPERATING_ROD = 551,   ///< Состояние переднего расцепного рычата (0 - закреплён, 1 - нормальное, 2 - натянутая цепочка, 3 - расцепление, 4 - зафиксирован)
+    COUPLING_FWD_LOCK_STATE = 552,      ///< Состояние замка передней автосцепки (0 - нормальное, 1 - расцепленное)
+    COUPLING_FWD_LOCKKEEPER = 553,      ///< Состояние замкодержателя передней автосцепки (0 - нормальное, 1 - удержание замка)
+    COUPLING_FWD_ROTATE_STATE = 554,    ///< Поворот корпуса передней сцепки к соседней
+    COUPLING_FWD_SHIFT = 555,           ///< Смещение корпуса передней сцепки к соседней
+
+    COUPLING_BWD_OPERATING_ROD = 556,   ///< Состояние заднего расцепного рычата (0 - закреплён, 1 - нормальное, 2 - натянутая цепочка, 3 - расцепление, 4 - зафиксирован)
+    COUPLING_BWD_LOCK_STATE = 557,      ///< Состояние замка задней автосцепки (0 - нормальное, 1 - расцепленное)
+    COUPLING_BWD_LOCKKEEPER = 558,      ///< Состояние замкодержателя задней автосцепки (0 - нормальное, 1 - удержание замка)
+    COUPLING_BWD_ROTATE_STATE = 559,    ///< Поворот корпуса задней сцепки к соседней
+    COUPLING_BWD_SHIFT = 560,           ///< Смещение корпуса задней сцепки к соседней
+
+
     SIGNALS_NUM_TOTAL
-/*
-    // Кабина 1
-    KM_SHTURVAL = 0,
-    KM_REVERSOR = 1,
-
-    KRM_395 = 2,
-    KVT_254_ROTATE = 3,
-    KVT_254_TRANSLATE = 4,
-
-    BRAKE_FORCE = 5,
-
-    AZV_COMMON_CONTROL = 6,
-    AZV_UPR_TEPL = 7,
-    AZV_FUEL_PUMP = 8,
-    AZV_PANEL_LIGHT = 9,
-    AZV_CABINE_LIGHT = 10,
-    AZV_EDT_ON = 11,
-    AZV_EDT_POWER = 12,
-    AZV_EPT_ON = 13,
-    AZV_SPOTLIGHT_LOW = 14,
-    AZV_SPOTLIGHT_HIGH = 15,
-
-    TUMBLER_FIELD_WEAK1 = 16,
-    TUMBLER_FIELD_WEAK2 = 17,
-    TUMBLER_WATER_ZALUZI = 18,
-    TUMBLER_OIL_ZALUZI = 65,
-
-    BUTTON_DISEL_START = 19,
-    BUTTON_BRAKE_RELEASE = 20,
-    BUTTON_SVISTOK = 21,
-    BUTTON_TIFON = 22,
-
-    SIGLIGHT_EPT_O = 23,
-    SIGLIGHT_EPT_P = 24,
-    SIGLIGHT_EPT_T = 25,
-
-    SIGLIGHT_EDT1 = 26,
-    SIGLIGHT_EDT2 = 27,
-
-    SIGLIGHT_RESET_POWER = 28,
-    SIGLIGHT_OIL_TEMP = 29,
-    SIGLIGHT_OIL_PRESS = 30,
-    SIGLIGHT_ZHAL_ET1 = 31,
-    SIGLIGHT_ZHAL_ET2 = 32,
-    SIGLIGHT_ZB = 33,
-
-    SIGLIGHT_RES_FUELPUMP = 34,
-    SIGLIGHT_FIRE_L = 35,
-    SIGLIGHT_FIRE_R = 36,
-    SIGLIGHT_BRAKE_RESISTORS = 37,
-    SIGLIGHT_KALORIPHER = 38,
-
-    SIGLIGHT_PROP = 39,
-    SIGLIGHT_PSS = 40,
-
-    STRELKA_UR = 41,
-    STRELKA_TM = 42,
-    STRELKA_PM = 43,
-    STRELKA_TC1 = 44,
-    STRELKA_TC2 = 45,
-
-    STRELKA_REF_SPEED = 46,
-    STRELKA_REOSTATE_CURRENT = 47,
-    STRELKA_GEN_CURRENT = 48,
-
-    STRELKA_WATER_TEMP = 49,
-    STRELKA_OIL_TEMP = 50,
-    STRELKA_OIL_PRESS = 51,
-    STRELKA_FUEL_PRESS = 64,
-
-    STRELKA_BAT_VOLTAGE = 52,
-    STRELKA_BAT_CURRENT = 53,
-    STRELKA_GEN_VOLTAGE = 54,
-    STRELKA_FAILS_INDICATOR = 55,
-
-    STRELKA_SPEED = 56,
-
-
-    LS_G = 57,
-    LS_Y = 58,
-    LS_YR = 59,
-    LS_R = 60,
-    LS_W = 61,
-
-    TUMBLER_VOLTMETER = 62,
-    TUMBLER_DISEL_STOP = 63,
-
-    RUK_367 = 66,
-    COMB_KRAN = 67,
-    KRAN_395_RUK = 68,
-    KRAN_254_POD = 69,
-    KRAN_254_RUK = 70,
-
-    KLUCH_EPK = 71,
-    RB1 = 72,
-
-    VAL_PRSKOR1 = 73,
-    VAL_PRSKOR2 = 74,
-
-    BRAKE_FORCE_SWITCH = 75,
-
-    WHEEL_1 = 194,
-    WHEEL_2 = 195,
-    WHEEL_3 = 196,
-    WHEEL_4 = 197,
-    WHEEL_5 = 198,
-    WHEEL_6 = 199,
-
-    SOUND_TUMBLER_OP1 = 200,
-    SOUND_TUMBLER_OP2 = 201,
-    SOUND_TUMBLER_BLINDS_WATER = 202,
-    SOUND_TUMBLER_BLINDS_OIL = 203,
-    SOUND_AZV_COMMON_CONTROL = 204,
-    SOUND_AZV_LOCO_CONTROL = 205,
-    SOUND_AZV_FUIL_PUMP = 206,
-    SOUND_AZV_EPT = 207,
-    SOUND_AZV_EDT = 208,
-    SOUND_TUMBLER_VOLTAGE = 209,
-    SOUND_TUMBLER_DISEL_STOP = 210,
-
-    SOUND_BRAKE_LOCK_CHANGE_LOCK_POS = 211,
-    SOUND_BRAKE_LOCK_CHANGE_COMB_POS = 212,
-    SOUND_BRAKE_LOCK_BP_DRAIN_FLOW = 213,
-    SOUND_BRAKE_CRANE_CHANGE_POS = 214,
-    SOUND_BRAKE_CRANE_ER_STAB_FLOW = 215,
-    SOUND_BRAKE_CRANE_ER_FILL_FLOW = 216,
-    SOUND_BRAKE_CRANE_ER_DRAIN_FLOW = 217,
-    SOUND_BRAKE_CRANE_BP_FILL_FLOW = 218,
-    SOUND_BRAKE_CRANE_BP_DRAIN_FLOW = 219,
-    SOUND_LOCO_CRANE_CHANGE_POS = 220,
-    SOUND_LOCO_CRANE_BC_FILL_FLOW = 221,
-    SOUND_LOCO_CRANE_BC_DRAIN_FLOW = 222,
-
-    SOUND_SVISTOK = 223,
-    SOUND_TIFON = 224,
-
-    SOUND_FUEL_PUMP = 225,
-    SOUND_OIL_PUMP = 226,
-    SOUND_STARTER_GENERATOR = 227,
-
-    SOUND_DISEL_X0 = 228,
-    SOUND_DISEL_X1 = 229,
-    SOUND_DISEL_X2 = 230,
-    SOUND_DISEL_X3 = 231,
-    SOUND_DISEL_X4 = 232,
-    SOUND_DISEL_X5 = 233,
-    SOUND_DISEL_X6 = 234,
-    SOUND_DISEL_X7 = 235,
-    SOUND_DISEL_X8 = 236,
-    SOUND_DISEL_X9 = 237,
-    SOUND_DISEL_X10 = 238,
-    SOUND_DISEL_X11 = 239,
-    SOUND_DISEL_X12 = 240,
-    SOUND_DISEL_X13 = 241,
-    SOUND_DISEL_X14 = 242,
-    SOUND_DISEL_X15 = 243,
-
-    SOUND_REVERS_HANDLE = 244,
-    SOUND_CONTROLLER = 245,
-
-    SOUND_5_10 = 246,
-    SOUND_10_20 = 247,
-    SOUND_20_30 = 248,
-    SOUND_30_40 = 249,
-    SOUND_40_50 = 250,
-    SOUND_50_60 = 251,
-    SOUND_60_70 = 252,
-    SOUND_70_80 = 253,
-    SOUND_80_90 = 254,
-    SOUND_90_100 = 255,
-    SOUND_100_110 = 256,
-    SOUND_110_120 = 257,
-    SOUND_120_130 = 258,
-    SOUND_130_140 = 259,
-    SOUND_140_X = 260,
-
-    SOUND_SKOROSTEMER = 261,
-    SOUND_MOTOR_COMPRESSOR = 262,
-    SOUND_AZV_MOTOR_COMPRESSOR = 263,
-
-    SOUND_KONTACTOR_FUEL_PUMP = 264,
-    SOUND_RU8 = 265,
-    SOUND_KONTACTOR_OIL_PUMP = 266,
-    SOUND_OIL_PUMP_TIME_RELAY = 267,
-    SOUND_STARTER_TIME_RELAY = 268,
-    SOUND_STARTER_KONTACTOR = 269,
-    SOUND_RU10 = 270,
-    SOUND_RU6 = 271,
-    SOUND_RU42 = 272,
-    SOUND_RU7 = 273,
-    SOUND_RU15 = 274,
-    SOUND_MV6 = 275,
-    SOUND_VTN = 276,
-    SOUND_RU4 = 277,
-    SOUND_RV4 = 278,
-    SOUND_RV9 = 279,
-    SOUND_KRN = 280,
-    SOUND_RU18 = 281,
-    SOUND_KTK1 = 282,
-    SOUND_RV6 = 283,
-    SOUND_KVV = 284,
-    SOUND_KVG = 285,
-    SOUND_KSH1 = 286,
-    SOUND_KSH2 = 287,
-    SOUND_RU1 = 288,
-    SOUND_KTK2 = 289,
-
-    SOUND_SAND_DELIVERY = 290,
-
-    SOUND_EPK_ON = 291,
-    SOUND_EPK_OFF = 292,
-    SOUND_EPK = 293,
-
-    SOUND_BRAKE_FORCE_SWITCH = 294,
-
-    // Кабина 2
-    CAB2_KM_SHTURVAL = 295,
-    CAB2_KM_REVERSOR = 296,
-
-    CAB2_KRM_395 = 297,
-    CAB2_KVT_254_ROTATE = 298,
-    CAB2_KVT_254_TRANSLATE = 299,
-
-    CAB2_BRAKE_FORCE = 300,
-
-    CAB2_AZV_COMMON_CONTROL = 301,
-    CAB2_AZV_UPR_TEPL = 302,
-    CAB2_AZV_FUEL_PUMP = 303,
-    CAB2_AZV_PANEL_LIGHT = 304,
-    CAB2_AZV_CABINE_LIGHT = 305,
-    CAB2_AZV_EDT_ON = 306,
-    CAB2_AZV_EDT_POWER = 307,
-    CAB2_AZV_EPT_ON = 308,
-    CAB2_AZV_SPOTLIGHT_LOW = 309,
-    CAB2_AZV_SPOTLIGHT_HIGH = 310,
-
-    CAB2_TUMBLER_FIELD_WEAK1 = 311,
-    CAB2_TUMBLER_FIELD_WEAK2 = 312,
-    CAB2_TUMBLER_WATER_ZALUZI = 313,
-    CAB2_TUMBLER_OIL_ZALUZI = 314,
-
-    CAB2_BUTTON_DISEL_START = 315,
-    CAB2_BUTTON_BRAKE_RELEASE = 316,
-    CAB2_BUTTON_SVISTOK = 317,
-    CAB2_BUTTON_TIFON = 318,
-
-    CAB2_SIGLIGHT_EPT_O = 23,
-    CAB2_SIGLIGHT_EPT_P = 24,
-    CAB2_SIGLIGHT_EPT_T = 25,
-
-    CAB2_SIGLIGHT_EDT1 = 26,
-    CAB2_SIGLIGHT_EDT2 = 27,
-
-    CAB2_SIGLIGHT_RESET_POWER = 28,
-    CAB2_SIGLIGHT_OIL_TEMP = 29,
-    CAB2_SIGLIGHT_OIL_PRESS = 30,
-    CAB2_SIGLIGHT_ZHAL_ET1 = 31,
-    CAB2_SIGLIGHT_ZHAL_ET2 = 32,
-    CAB2_SIGLIGHT_ZB = 33,
-
-    CAB2_SIGLIGHT_RES_FUELPUMP = 34,
-    CAB2_SIGLIGHT_FIRE_L = 35,
-    CAB2_SIGLIGHT_FIRE_R = 36,
-    CAB2_SIGLIGHT_BRAKE_RESISTORS = 37,
-    CAB2_SIGLIGHT_KALORIPHER = 38,
-
-    CAB2_SIGLIGHT_PROP = 319,
-    CAB2_SIGLIGHT_PSS = 320,
-
-    CAB2_STRELKA_UR = 321,
-    CAB2_STRELKA_TM = 322,
-    CAB2_STRELKA_PM = 323,
-    CAB2_STRELKA_TC1 = 324,
-    CAB2_STRELKA_TC2 = 325,
-
-    CAB2_STRELKA_REF_SPEED = 326,
-    CAB2_STRELKA_REOSTATE_CURRENT = 327,
-    CAB2_STRELKA_GEN_CURRENT = 328,
-
-    CAB2_STRELKA_WATER_TEMP = 329,
-    CAB2_STRELKA_OIL_TEMP = 330,
-    CAB2_STRELKA_OIL_PRESS = 331,
-    CAB2_STRELKA_FUEL_PRESS = 332,
-
-    CAB2_STRELKA_BAT_VOLTAGE = 333,
-    CAB2_STRELKA_BAT_CURRENT = 334,
-    CAB2_STRELKA_GEN_VOLTAGE = 335,
-    CAB2_STRELKA_FAILS_INDICATOR = 336,
-
-    CAB2_STRELKA_SPEED = 337,
-
-
-    CAB2_LS_G = 338,
-    CAB2_LS_Y = 339,
-    CAB2_LS_YR = 340,
-    CAB2_LS_R = 341,
-    CAB2_LS_W = 342,
-
-    CAB2_TUMBLER_VOLTMETER = 343,
-    CAB2_TUMBLER_DISEL_STOP = 344,
-
-    CAB2_RUK_367 = 345,
-    CAB2_COMB_KRAN = 346,
-    CAB2_KRAN_395_RUK = 347,
-    CAB2_KRAN_254_POD = 348,
-    CAB2_KRAN_254_RUK = 349,
-
-    CAB2_KLUCH_EPK = 350,
-    CAB2_RB1 = 351,
-
-    CAB2_VAL_PRSKOR1 = 352,
-    CAB2_VAL_PRSKOR2 = 353,
-
-    CAB2_BRAKE_FORCE_SWITCH = 354,
-
-    CAB2_SOUND_TUMBLER_OP1 = 355,
-    CAB2_SOUND_TUMBLER_OP2 = 356,
-    CAB2_SOUND_TUMBLER_BLINDS_WATER = 357,
-    CAB2_SOUND_TUMBLER_BLINDS_OIL = 358,
-    CAB2_SOUND_AZV_COMMON_CONTROL = 359,
-    CAB2_SOUND_AZV_LOCO_CONTROL = 360,
-    CAB2_SOUND_AZV_FUIL_PUMP = 361,
-    CAB2_SOUND_AZV_EPT = 362,
-    CAB2_SOUND_AZV_EDT = 363,
-    CAB2_SOUND_TUMBLER_VOLTAGE = 364,
-    CAB2_SOUND_TUMBLER_DISEL_STOP = 365,
-
-    CAB2_SOUND_BRAKE_LOCK_CHANGE_LOCK_POS = 366,
-    CAB2_SOUND_BRAKE_LOCK_CHANGE_COMB_POS = 367,
-    CAB2_SOUND_BRAKE_LOCK_BP_DRAIN_FLOW = 368,
-    CAB2_SOUND_BRAKE_CRANE_CHANGE_POS = 369,
-    CAB2_SOUND_BRAKE_CRANE_ER_STAB_FLOW = 370,
-    CAB2_SOUND_BRAKE_CRANE_ER_FILL_FLOW = 371,
-    CAB2_SOUND_BRAKE_CRANE_ER_DRAIN_FLOW = 372,
-    CAB2_SOUND_BRAKE_CRANE_BP_FILL_FLOW = 373,
-    CAB2_SOUND_BRAKE_CRANE_BP_DRAIN_FLOW = 374,
-    CAB2_SOUND_LOCO_CRANE_CHANGE_POS = 375,
-    CAB2_SOUND_LOCO_CRANE_BC_FILL_FLOW = 376,
-    CAB2_SOUND_LOCO_CRANE_BC_DRAIN_FLOW = 377,
-
-    CAB2_SOUND_SVISTOK = 378,
-    CAB2_SOUND_TIFON = 379,
-
-    CAB2_SOUND_REVERS_HANDLE = 380,
-    CAB2_SOUND_CONTROLLER = 381,
-
-    CAB2_SOUND_SKOROSTEMER = 382,
-
-    CAB2_SOUND_AZV_MOTOR_COMPRESSOR = 383,
-
-    CAB2_SOUND_EPK_ON = 384,
-    CAB2_SOUND_EPK_OFF = 385,
-    CAB2_SOUND_EPK = 386,
-
-    CAB2_SOUND_BRAKE_FORCE_SWITCH = 387,
-
-    SIGNALS_NUM_TOTAL*/
 };
 
 #endif // TEP70_SIGNALS_H
