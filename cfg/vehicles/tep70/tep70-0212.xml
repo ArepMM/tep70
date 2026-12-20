@@ -51,6 +51,54 @@
 	<Model>
 		<ModelName>tep70-0212/tep70-0212.gltf</ModelName>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
-	</Model>	
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/SA-3_loco_TEP70_fwd.gltf</ModelName>
+		<ModelShift>0.0 10.85 1.05</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/SA-3_loco_TEP70_bwd.gltf</ModelName>
+		<ModelShift>0.0 -10.85 1.05</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_L_fwd.gltf</ModelName>
+		<ModelShift>-0.30 10.53 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_L_bwd.gltf</ModelName>
+		<ModelShift>0.30 -10.53 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_FL_fixL_L_fwd.gltf</ModelName>
+		<ModelShift>-0.48 10.48 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_FL_fixL_L_bwd.gltf</ModelName>
+		<ModelShift>0.48 -10.48 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_BC_fixL_R_fwd.gltf</ModelName>
+		<ModelShift>0.48 10.48 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_BC_fixL_R_bwd.gltf</ModelName>
+		<ModelShift>-0.48 -10.48 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
 
 </Config>
