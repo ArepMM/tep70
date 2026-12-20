@@ -10,16 +10,9 @@ void TEP70::stepCommonControls(double t, double dt)
 {
     const size_t shared_cab = vc_inputs.size() - 1;
 
-    // Расцепные рычаги: фиксация в расцепленном положении либо аналоговое положение
-    if (vc_inputs.getBool(shared_cab, CTRL_OPER_ROD_FIX_FWD))
-        oper_rod_fwd->setExternalState(-1.0);
-    else
-        oper_rod_fwd->setExternalState(vc_inputs.getValue(shared_cab, CTRL_OPER_ROD_FWD));
-
-    if (vc_inputs.getBool(shared_cab, CTRL_OPER_ROD_FIX_BWD))
-        oper_rod_bwd->setExternalState(-1.0);
-    else
-        oper_rod_bwd->setExternalState(vc_inputs.getValue(shared_cab, CTRL_OPER_ROD_BWD));
+    // Расцепные рычаги
+    oper_rod_fwd->setExternalState(vc_inputs.getValue(shared_cab, CTRL_OPER_ROD_FWD));
+    oper_rod_bwd->setExternalState(vc_inputs.getValue(shared_cab, CTRL_OPER_ROD_BWD));
 
     bool ac_bc_fwd = vc_inputs.getBool(shared_cab, CTRL_ANGLECOCK_BC_FWD);
     ac_bc_fwd ? anglecock_bc_fwd->open() : anglecock_bc_fwd->close();
