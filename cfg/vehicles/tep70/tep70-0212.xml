@@ -3,7 +3,7 @@
 	<Vehicle>
 		<EmptyMass>129000</EmptyMass>
 		<PayloadMass>800</PayloadMass>
-		<Length>21.7</Length>
+		<Length>21.8</Length>
 		<WheelDiameter>1.22</WheelDiameter>
 		<MainResist>loco-resist</MainResist>
 		<WheelRailFriction>loco-diesel</WheelRailFriction>
@@ -55,49 +55,49 @@
 
 	<Model>
 		<ModelName>tep70-details/SA-3_loco_TEP70_fwd.gltf</ModelName>
-		<ModelShift>0.0 10.85 1.05</ModelShift>
+		<ModelShift>0.0 10.9 1.05</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/SA-3_loco_TEP70_bwd.gltf</ModelName>
-		<ModelShift>0.0 -10.85 1.05</ModelShift>
+		<ModelShift>0.0 -10.9 1.05</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_L_fwd.gltf</ModelName>
-		<ModelShift>-0.30 10.53 0.69</ModelShift>
+		<ModelShift>-0.30 10.6 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_L_bwd.gltf</ModelName>
-		<ModelShift>0.30 -10.53 0.69</ModelShift>
+		<ModelShift>0.30 -10.6 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/HoseR17_loco_TEP70_FL_fixL_L_fwd.gltf</ModelName>
-		<ModelShift>-0.48 10.48 0.69</ModelShift>
+		<ModelShift>-0.48 10.55 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/HoseR17_loco_TEP70_FL_fixL_L_bwd.gltf</ModelName>
-		<ModelShift>0.48 -10.48 0.69</ModelShift>
+		<ModelShift>0.48 -10.55 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/HoseR17_loco_TEP70_BC_fixL_R_fwd.gltf</ModelName>
-		<ModelShift>0.48 10.48 0.69</ModelShift>
+		<ModelShift>0.48 10.55 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
 		<ModelName>tep70-details/HoseR17_loco_TEP70_BC_fixL_R_bwd.gltf</ModelName>
-		<ModelShift>-0.48 -10.48 0.69</ModelShift>
+		<ModelShift>-0.48 -10.55 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
