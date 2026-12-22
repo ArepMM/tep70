@@ -272,6 +272,8 @@ void TEP70::signalsOutput(const simulator_time_t& t, const double& dt)
     analogSignal[HOSE_FL_FWD_ANGLE_HEAD_UP] = hose_fl_fwd->getHeadUpAngle() + 1.0;
     // Рукоятка переднего концевого крана питательной магистрали
     analogSignal[ANGLECOCK_FL_FWD_STATE] = anglecock_fl_fwd->getHandlePosition();
+    // Изгиб рукава вбок и фиксация на кронштейне
+    analogSignal[HOSE_FL_FWD_SLOPE_STATE] = static_cast<float>(hose_fl_fwd->isFixed());
 
     // Углы заднего рукава питательной магистрали
     analogSignal[HOSE_FL_BWD_ANGLE_SIDE] = hose_fl_bwd->getSideAngle() + 1.0;
@@ -279,6 +281,8 @@ void TEP70::signalsOutput(const simulator_time_t& t, const double& dt)
     analogSignal[HOSE_FL_BWD_ANGLE_HEAD_UP] = hose_fl_bwd->getHeadUpAngle() + 1.0;
     // Рукоятка заднего концевого крана питательной магистрали
     analogSignal[ANGLECOCK_FL_BWD_STATE] = anglecock_fl_bwd->getHandlePosition();
+    // Изгиб рукава вбок и фиксация на кронштейне
+    analogSignal[HOSE_FL_BWD_SLOPE_STATE] = static_cast<float>(hose_fl_bwd->isFixed());
 
 
     // Углы переднего рукава тормозной магистрали
@@ -308,6 +312,8 @@ void TEP70::signalsOutput(const simulator_time_t& t, const double& dt)
     analogSignal[HOSE_BC_FWD_ANGLE_HEAD_UP] = hose_bc_fwd->getHeadUpAngle() + 1.0;
     // Рукоятка переднего концевого крана магистрали тормозных цилиндров
     analogSignal[ANGLECOCK_BC_FWD_STATE] = anglecock_bc_fwd->getHandlePosition();
+    // Изгиб рукава вбок и фиксация на кронштейне
+    analogSignal[HOSE_BC_FWD_SLOPE_STATE] = static_cast<float>(hose_bc_fwd->isFixed());
 
     // Углы заднего рукава магистрали тормозных цилиндров
     analogSignal[HOSE_BC_BWD_ANGLE_SIDE] = hose_bc_bwd->getSideAngle() + 1.0;
@@ -315,6 +321,8 @@ void TEP70::signalsOutput(const simulator_time_t& t, const double& dt)
     analogSignal[HOSE_BC_BWD_ANGLE_HEAD_UP] = hose_bc_bwd->getHeadUpAngle() + 1.0;
     // Рукоятка заднего концевого крана магистрали тормозных цилиндров
     analogSignal[ANGLECOCK_BC_BWD_STATE] = anglecock_bc_bwd->getHandlePosition();
+    // Изгиб рукава вбок и фиксация на кронштейне
+    analogSignal[HOSE_BC_BWD_SLOPE_STATE] = static_cast<float>(hose_bc_bwd->isFixed());
 
 
     // По-хорошему специфику автосцепки СА-3 (замок, замкодержатель) надо считать

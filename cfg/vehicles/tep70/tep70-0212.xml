@@ -66,13 +66,13 @@
 	</Model>
 
 	<Model>
-		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_L_fwd.gltf</ModelName>
+		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_R_fwd.gltf</ModelName>
 		<ModelShift>-0.30 10.6 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
 
 	<Model>
-		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_L_bwd.gltf</ModelName>
+		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_R_bwd.gltf</ModelName>
 		<ModelShift>0.30 -10.6 0.69</ModelShift>
 		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
 	</Model>
