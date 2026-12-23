@@ -6,7 +6,7 @@
       "count": 419,
       "max": [
         0.8819999694824219,
-        0.25,
+        0.23600000143051147,
         0.03999999910593033
       ],
       "min": [
@@ -371,15 +371,15 @@
     {
       "bufferView": 43,
       "componentType": 5126,
-      "count": 382,
+      "count": 290,
       "max": [
         0.23499999940395355,
         0.17000000178813934,
-        0.6620000004768372
+        0.6299999952316284
       ],
       "min": [
         -0.23499999940395355,
-        -0.18800000846385956,
+        -0.11299999058246613,
         0.46299999952316284
       ],
       "type": "VEC3"
@@ -387,19 +387,19 @@
     {
       "bufferView": 44,
       "componentType": 5126,
-      "count": 382,
+      "count": 290,
       "type": "VEC3"
     },
     {
       "bufferView": 45,
       "componentType": 5126,
-      "count": 382,
+      "count": 290,
       "type": "VEC2"
     },
     {
       "bufferView": 46,
       "componentType": 5123,
-      "count": 888,
+      "count": 666,
       "type": "SCALAR"
     },
     {
@@ -562,18 +562,24 @@
       "bufferView": 71,
       "componentType": 5126,
       "count": 2,
-      "type": "VEC3"
+      "max": [
+        2
+      ],
+      "min": [
+        0
+      ],
+      "type": "SCALAR"
     },
     {
       "bufferView": 72,
       "componentType": 5126,
-      "count": 17,
-      "type": "VEC4"
+      "count": 2,
+      "type": "VEC3"
     },
     {
       "bufferView": 73,
       "componentType": 5126,
-      "count": 2,
+      "count": 9,
       "max": [
         2
       ],
@@ -585,25 +591,19 @@
     {
       "bufferView": 74,
       "componentType": 5126,
-      "count": 2,
-      "type": "VEC3"
+      "count": 9,
+      "type": "VEC4"
     },
     {
       "bufferView": 75,
       "componentType": 5126,
       "count": 9,
-      "max": [
-        2
-      ],
-      "min": [
-        0
-      ],
-      "type": "SCALAR"
+      "type": "VEC3"
     },
     {
       "bufferView": 76,
       "componentType": 5126,
-      "count": 9,
+      "count": 2,
       "type": "VEC4"
     },
     {
@@ -615,7 +615,7 @@
     {
       "bufferView": 78,
       "componentType": 5126,
-      "count": 2,
+      "count": 9,
       "type": "VEC4"
     },
     {
@@ -626,18 +626,6 @@
     },
     {
       "bufferView": 80,
-      "componentType": 5126,
-      "count": 9,
-      "type": "VEC4"
-    },
-    {
-      "bufferView": 81,
-      "componentType": 5126,
-      "count": 9,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 82,
       "componentType": 5126,
       "count": 9,
       "type": "VEC4"
@@ -663,152 +651,138 @@
         {
           "sampler": 2,
           "target": {
-            "node": 22,
+            "node": 20,
             "path": "translation"
           }
         },
         {
           "sampler": 3,
           "target": {
-            "node": 22,
+            "node": 20,
             "path": "rotation"
           }
         },
         {
           "sampler": 4,
           "target": {
-            "node": 21,
+            "node": 19,
             "path": "translation"
           }
         },
         {
           "sampler": 5,
           "target": {
-            "node": 21,
+            "node": 19,
             "path": "rotation"
           }
         },
         {
           "sampler": 6,
           "target": {
-            "node": 19,
+            "node": 17,
             "path": "translation"
           }
         },
         {
           "sampler": 7,
           "target": {
-            "node": 19,
+            "node": 17,
             "path": "rotation"
           }
         },
         {
           "sampler": 8,
           "target": {
-            "node": 15,
+            "node": 13,
             "path": "translation"
           }
         },
         {
           "sampler": 9,
           "target": {
-            "node": 15,
+            "node": 13,
             "path": "rotation"
           }
         },
         {
           "sampler": 10,
           "target": {
-            "node": 13,
+            "node": 11,
             "path": "translation"
           }
         },
         {
           "sampler": 11,
           "target": {
-            "node": 13,
+            "node": 11,
             "path": "rotation"
           }
         },
         {
           "sampler": 12,
           "target": {
-            "node": 11,
+            "node": 10,
             "path": "translation"
           }
         },
         {
           "sampler": 13,
           "target": {
-            "node": 11,
+            "node": 10,
             "path": "rotation"
           }
         },
         {
           "sampler": 14,
           "target": {
-            "node": 10,
+            "node": 9,
             "path": "translation"
           }
         },
         {
           "sampler": 15,
           "target": {
-            "node": 10,
+            "node": 9,
             "path": "rotation"
           }
         },
         {
           "sampler": 16,
           "target": {
-            "node": 9,
+            "node": 8,
             "path": "translation"
           }
         },
         {
           "sampler": 17,
           "target": {
-            "node": 9,
+            "node": 8,
             "path": "rotation"
           }
         },
         {
           "sampler": 18,
           "target": {
-            "node": 8,
+            "node": 7,
             "path": "translation"
           }
         },
         {
           "sampler": 19,
           "target": {
-            "node": 8,
+            "node": 7,
             "path": "rotation"
           }
         },
         {
           "sampler": 20,
           "target": {
-            "node": 7,
-            "path": "translation"
-          }
-        },
-        {
-          "sampler": 21,
-          "target": {
-            "node": 7,
-            "path": "rotation"
-          }
-        },
-        {
-          "sampler": 22,
-          "target": {
             "node": 5,
             "path": "translation"
           }
         },
         {
-          "sampler": 23,
+          "sampler": 21,
           "target": {
             "node": 5,
             "path": "rotation"
@@ -926,16 +900,6 @@
           "input": 47,
           "interpolation": "LINEAR",
           "output": 70
-        },
-        {
-          "input": 50,
-          "interpolation": "LINEAR",
-          "output": 71
-        },
-        {
-          "input": 47,
-          "interpolation": "LINEAR",
-          "output": 72
         }
       ]
     },
@@ -944,56 +908,56 @@
         {
           "sampler": 0,
           "target": {
-            "node": 20,
+            "node": 18,
             "path": "translation"
           }
         },
         {
           "sampler": 1,
           "target": {
-            "node": 20,
+            "node": 18,
             "path": "rotation"
           }
         },
         {
           "sampler": 2,
           "target": {
-            "node": 25,
+            "node": 23,
             "path": "translation"
           }
         },
         {
           "sampler": 3,
           "target": {
-            "node": 25,
+            "node": 23,
             "path": "rotation"
           }
         },
         {
           "sampler": 4,
           "target": {
-            "node": 26,
+            "node": 24,
             "path": "translation"
           }
         },
         {
           "sampler": 5,
           "target": {
-            "node": 26,
+            "node": 24,
             "path": "rotation"
           }
         },
         {
           "sampler": 6,
           "target": {
-            "node": 27,
+            "node": 25,
             "path": "translation"
           }
         },
         {
           "sampler": 7,
           "target": {
-            "node": 27,
+            "node": 25,
             "path": "rotation"
           }
         }
@@ -1001,44 +965,44 @@
       "name": "SA-3_bwd_rotate_action",
       "samplers": [
         {
-          "input": 73,
+          "input": 71,
           "interpolation": "STEP",
+          "output": 72
+        },
+        {
+          "input": 73,
+          "interpolation": "LINEAR",
           "output": 74
         },
         {
-          "input": 75,
+          "input": 73,
           "interpolation": "LINEAR",
+          "output": 75
+        },
+        {
+          "input": 71,
+          "interpolation": "STEP",
           "output": 76
         },
         {
-          "input": 75,
+          "input": 73,
           "interpolation": "LINEAR",
           "output": 77
         },
         {
           "input": 73,
-          "interpolation": "STEP",
+          "interpolation": "LINEAR",
           "output": 78
         },
         {
-          "input": 75,
+          "input": 73,
           "interpolation": "LINEAR",
           "output": 79
         },
         {
-          "input": 75,
+          "input": 73,
           "interpolation": "LINEAR",
           "output": 80
-        },
-        {
-          "input": 75,
-          "interpolation": "LINEAR",
-          "output": 81
-        },
-        {
-          "input": 75,
-          "interpolation": "LINEAR",
-          "output": 82
         }
       ]
     }
@@ -1308,212 +1272,202 @@
     },
     {
       "buffer": 0,
-      "byteLength": 4584,
+      "byteLength": 3480,
       "byteOffset": 102880,
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 4584,
-      "byteOffset": 107464,
+      "byteLength": 3480,
+      "byteOffset": 106360,
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 3056,
-      "byteOffset": 112048,
+      "byteLength": 2320,
+      "byteOffset": 109840,
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 1776,
-      "byteOffset": 115104,
+      "byteLength": 1332,
+      "byteOffset": 112160,
       "target": 34963
     },
     {
       "buffer": 0,
       "byteLength": 68,
-      "byteOffset": 116880
+      "byteOffset": 113492
     },
     {
       "buffer": 0,
       "byteLength": 204,
-      "byteOffset": 116948
+      "byteOffset": 113560
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 117152
+      "byteOffset": 113764
     },
     {
       "buffer": 0,
       "byteLength": 8,
-      "byteOffset": 117424
+      "byteOffset": 114036
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 117432
+      "byteOffset": 114044
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 117456
+      "byteOffset": 114068
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 117728
+      "byteOffset": 114340
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 117752
+      "byteOffset": 114364
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 118024
+      "byteOffset": 114636
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 118048
+      "byteOffset": 114660
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 118320
+      "byteOffset": 114932
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 118344
+      "byteOffset": 114956
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 118616
+      "byteOffset": 115228
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 118640
+      "byteOffset": 115252
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 118912
+      "byteOffset": 115524
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 118936
+      "byteOffset": 115548
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 119208
+      "byteOffset": 115820
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 119232
+      "byteOffset": 115844
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 119504
+      "byteOffset": 116116
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 119528
+      "byteOffset": 116140
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 119800
+      "byteOffset": 116412
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 119824
+      "byteOffset": 116436
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 120096
+      "byteOffset": 116708
     },
     {
       "buffer": 0,
       "byteLength": 272,
-      "byteOffset": 120120
-    },
-    {
-      "buffer": 0,
-      "byteLength": 24,
-      "byteOffset": 120392
-    },
-    {
-      "buffer": 0,
-      "byteLength": 272,
-      "byteOffset": 120416
+      "byteOffset": 116732
     },
     {
       "buffer": 0,
       "byteLength": 8,
-      "byteOffset": 120688
+      "byteOffset": 117004
     },
     {
       "buffer": 0,
       "byteLength": 24,
-      "byteOffset": 120696
+      "byteOffset": 117012
     },
     {
       "buffer": 0,
       "byteLength": 36,
-      "byteOffset": 120720
+      "byteOffset": 117036
     },
     {
       "buffer": 0,
       "byteLength": 144,
-      "byteOffset": 120756
+      "byteOffset": 117072
     },
     {
       "buffer": 0,
       "byteLength": 108,
-      "byteOffset": 120900
+      "byteOffset": 117216
     },
     {
       "buffer": 0,
       "byteLength": 32,
-      "byteOffset": 121008
+      "byteOffset": 117324
     },
     {
       "buffer": 0,
       "byteLength": 108,
-      "byteOffset": 121040
+      "byteOffset": 117356
     },
     {
       "buffer": 0,
       "byteLength": 144,
-      "byteOffset": 121148
+      "byteOffset": 117464
     },
     {
       "buffer": 0,
       "byteLength": 108,
-      "byteOffset": 121292
+      "byteOffset": 117608
     },
     {
       "buffer": 0,
       "byteLength": 144,
-      "byteOffset": 121400
+      "byteOffset": 117716
     }
   ],
   "buffers": [
     {
-      "byteLength": 121544,
+      "byteLength": 117860,
       "uri": "SA-3_loco_TEP70_bwd.bin"
     }
   ],
@@ -1725,15 +1679,15 @@
       "mesh": 0,
       "name": "SA-3_bwd_OperatingRod",
       "rotation": [
-        0.000989424646832049,
-        -0.05668415129184723,
-        -0.01742432452738285,
+        0.0009894254617393017,
+        -0.056684158742427826,
+        -0.017424335703253746,
         0.9982396364212036
       ],
       "translation": [
-        0.13974453508853912,
+        0.1397445648908615,
         -0.2225504219532013,
-        0.0642152652144432
+        0.06421536952257156
       ]
     },
     {
@@ -1743,15 +1697,15 @@
       "mesh": 1,
       "name": "SA-3_bwd_OperatingRodBracket",
       "rotation": [
-        -0.2078404575586319,
-        -0.9778124094009399,
-        0.005442496854811907,
-        0.025604933500289917
+        -0.16499106585979462,
+        -0.9859476089477539,
+        0.004320445936173201,
+        0.025817962363362312
       ],
       "translation": [
-        -0.20000000298023224,
-        -0.20000000298023224,
-        -0.6000000238418579
+        -0.17000000178813934,
+        -0.1499999761581421,
+        -0.5450000166893005
       ]
     },
     {
@@ -1790,7 +1744,7 @@
       "translation": [
         0,
         0,
-        -0.0394999235868454
+        -0.0394999124109745
       ]
     },
     {
@@ -1798,17 +1752,17 @@
         4
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain15",
+      "name": "SA-3_bwd_Chain13",
       "rotation": [
-        0.061628442257642746,
-        -0.06162842735648155,
+        0.061628468334674835,
+        -0.061628442257642746,
         -0.704416036605835,
         0.704416036605835
       ],
       "translation": [
         0,
         0,
-        -0.039500005543231964
+        -0.039500024169683456
       ]
     },
     {
@@ -1816,7 +1770,7 @@
         5
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain14",
+      "name": "SA-3_bwd_Chain12",
       "rotation": [
         0,
         0,
@@ -1826,7 +1780,7 @@
       "translation": [
         0,
         0,
-        -0.03949987515807152
+        -0.039499904960393906
       ]
     },
     {
@@ -1834,17 +1788,17 @@
         6
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain13",
+      "name": "SA-3_bwd_Chain11",
       "rotation": [
-        0.07391280680894852,
-        -0.07391279935836792,
+        0.07391278445720673,
+        -0.07391276955604553,
         -0.7032331824302673,
         0.7032331824302673
       ],
       "translation": [
         0,
         0,
-        -0.03950013220310211
+        -0.039500027894973755
       ]
     },
     {
@@ -1852,17 +1806,17 @@
         7
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain12",
+      "name": "SA-3_bwd_Chain10",
       "rotation": [
-        0.12278781086206436,
-        -0.12278784811496735,
-        0.6963642835617065,
-        0.6963642239570618
+        0.15304593741893768,
+        -0.15304598212242126,
+        0.6903455257415771,
+        0.6903455257415771
       ],
       "translation": [
         0,
         0,
-        -0.03950014337897301
+        -0.039500124752521515
       ]
     },
     {
@@ -1870,17 +1824,17 @@
         8
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain11",
+      "name": "SA-3_bwd_Chain9",
       "rotation": [
-        0.15304595232009888,
-        -0.1530459225177765,
+        0.15304598212242126,
+        -0.1530459076166153,
         -0.6903455257415771,
         0.6903455257415771
       ],
       "translation": [
         0,
         0,
-        -0.03950001671910286
+        -0.039500072598457336
       ]
     },
     {
@@ -1888,9 +1842,9 @@
         9
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain10",
+      "name": "SA-3_bwd_Chain8",
       "rotation": [
-        0.12278783321380615,
+        0.12278779596090317,
         -0.12278778105974197,
         0.6963642835617065,
         0.6963642835617065
@@ -1898,7 +1852,7 @@
       "translation": [
         0,
         0,
-        -0.03949982672929764
+        -0.03949988633394241
       ]
     },
     {
@@ -1906,58 +1860,22 @@
         10
       ],
       "mesh": 5,
-      "name": "SA-3_bwd_Chain9",
+      "name": "SA-3_bwd_Chain7",
       "rotation": [
-        0.07391281425952911,
-        -0.07391276210546494,
+        0.07391279935836792,
+        -0.07391276955604553,
         -0.7032331824302673,
         0.7032331824302673
       ],
       "translation": [
         0,
         0,
-        -0.03950003534555435
+        -0.039500072598457336
       ]
     },
     {
       "children": [
         11
-      ],
-      "mesh": 5,
-      "name": "SA-3_bwd_Chain8",
-      "rotation": [
-        0,
-        0,
-        0.7071068286895752,
-        0.7071068286895752
-      ],
-      "translation": [
-        0,
-        0,
-        -0.039499975740909576
-      ]
-    },
-    {
-      "children": [
-        12
-      ],
-      "mesh": 5,
-      "name": "SA-3_bwd_Chain7",
-      "rotation": [
-        0.061628423631191254,
-        -0.06162841245532036,
-        -0.704416036605835,
-        0.704416036605835
-      ],
-      "translation": [
-        0,
-        0,
-        -0.039499975740909576
-      ]
-    },
-    {
-      "children": [
-        13
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain6",
@@ -1970,30 +1888,30 @@
       "translation": [
         0,
         0,
-        -0.03950006514787674
+        -0.03950001299381256
       ]
     },
     {
       "children": [
-        14
+        12
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain5",
       "rotation": [
-        0.04932532086968422,
-        -0.049325283616781235,
-        -0.7053843140602112,
-        0.705384373664856
+        0.061628442257642746,
+        -0.061628397554159164,
+        -0.704416036605835,
+        0.704416036605835
       ],
       "translation": [
         0,
         0,
-        -0.03950003534555435
+        -0.03950000926852226
       ]
     },
     {
       "children": [
-        15
+        13
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain4",
@@ -2006,12 +1924,12 @@
       "translation": [
         0,
         0,
-        -0.03949999064207077
+        -0.0395001582801342
       ]
     },
     {
       "children": [
-        16
+        14
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain3",
@@ -2029,7 +1947,7 @@
     },
     {
       "children": [
-        17
+        15
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain2",
@@ -2042,38 +1960,38 @@
       "translation": [
         0,
         0,
-        -0.03949999064207077
+        -0.03949999436736107
       ]
     },
     {
       "children": [
-        18
+        16
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain1",
       "rotation": [
-        -0.22436825931072235,
-        0.18896602094173431,
-        -0.6813896298408508,
-        0.6705661416053772
+        -0.24184471368789673,
+        0.18301261961460114,
+        -0.6830127239227295,
+        0.6644631028175354
       ],
       "translation": [
-        0.0013682879507541656,
+        0.0013682898133993149,
         0,
-        -0.039837878197431564
+        -0.03983786702156067
       ]
     },
     {
       "children": [
-        19
+        17
       ],
       "mesh": 5,
       "name": "SA-3_bwd_Chain0",
       "rotation": [
-        -0.6875693798065186,
-        -0.6779879331588745,
-        -0.1650708019733429,
-        0.2008291780948639
+        -0.6903455257415771,
+        -0.6743797659873962,
+        -0.1530459076166153,
+        0.21263112127780914
       ],
       "translation": [
         0,
@@ -2083,7 +2001,7 @@
     },
     {
       "children": [
-        20
+        18
       ],
       "name": "SA-3_bwd_Chain_Root",
       "translation": [
@@ -2094,7 +2012,7 @@
     },
     {
       "children": [
-        21
+        19
       ],
       "mesh": 6,
       "name": "SA-3_bwd_Shaft",
@@ -2114,7 +2032,7 @@
       "children": [
         2,
         3,
-        22
+        20
       ],
       "mesh": 7,
       "name": "SA-3_bwd_Body",
@@ -2126,7 +2044,7 @@
     },
     {
       "children": [
-        23
+        21
       ],
       "name": "SA-3_bwd_root",
       "rotation": [
@@ -2182,9 +2100,9 @@
     },
     {
       "children": [
-        25,
-        26,
-        27
+        23,
+        24,
+        25
       ],
       "mesh": 11,
       "name": "SA-3_bwd_Striker",
@@ -2208,8 +2126,8 @@
       "name": "Scene",
       "nodes": [
         1,
-        24,
-        28
+        22,
+        26
       ]
     }
   ],
