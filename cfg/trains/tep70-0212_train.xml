@@ -11,8 +11,6 @@
 	</Common>
 
 	<Vehicle>
-		<ModuleDir>tep70</ModuleDir>
-		<Module>tep70</Module>
 		<ModuleConfigDir>tep70</ModuleConfigDir>
 		<ModuleConfig>tep70-0212</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -21,8 +19,6 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-13819</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -31,8 +27,6 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-11100</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -41,8 +35,6 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-13819</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -51,18 +43,14 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
-		<ModuleConfig>IMR_pass_rzd-16733</ModuleConfig>
+		<ModuleConfig>IMR_pass_rzd-65361</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
 		<Count>1</Count>
 		<PayloadCoeff>1</PayloadCoeff>
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-17669</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -71,8 +59,6 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-13819</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -81,8 +67,6 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-11100</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -91,8 +75,6 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-25924</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>

@@ -11,8 +11,6 @@
 	</Common>
 
 	<Vehicle>
-		<ModuleDir>tep70</ModuleDir>
-		<Module>tep70</Module>
 		<ModuleConfigDir>tep70</ModuleConfigDir>
 		<ModuleConfig>tep70-0212</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>

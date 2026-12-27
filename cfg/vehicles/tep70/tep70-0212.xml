@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Config>
 	<Vehicle>
+		<ModuleDir>tep70</ModuleDir>
+		<Module>tep70</Module>
 		<EmptyMass>129000</EmptyMass>
 		<PayloadMass>800</PayloadMass>
 		<Length>21.7</Length>
