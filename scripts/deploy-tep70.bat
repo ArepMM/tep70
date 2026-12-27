@@ -12,7 +12,7 @@ rem Создаем структуру каталогов
 mkdir %PKG_DIR%\%DIR_NAME%\cfg\trains
 mkdir %PKG_DIR%\%DIR_NAME%\cfg\vehicles\%ADDON_NAME%
 mkdir %PKG_DIR%\%DIR_NAME%\docs
-mkdir %PKG_DIR%\%DIR_NAME%\data\animations\%ADDON_NAME%
+mkdir %PKG_DIR%\%DIR_NAME%\data\animations
 mkdir %PKG_DIR%\%DIR_NAME%\data\models
 mkdir %PKG_DIR%\%DIR_NAME%\data\sounds\%ADDON_NAME%
 mkdir %PKG_DIR%\%DIR_NAME%\modules\%ADDON_NAME%

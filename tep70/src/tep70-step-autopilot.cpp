@@ -1,4 +1,5 @@
 #include    <tep70.h>
+#include    <tep70-controls.h>
 #include    <train-horn.h>
 
 //------------------------------------------------------------------------------
@@ -91,8 +92,20 @@ void TEP70::stepAutopilot(double t, double dt)
         loco_crane[cab_idx]->setHandlePosition(auto_control[cab_idx]->kvt_pos);
 
         // Управление прожектором
-        auto_control[cab_idx]->spotlight_ON ? azv_spotlight_low[cab_idx].set() :
+        if (auto_control[cab_idx]->spotlight_ON)
+        {
+            azv_spotlight_low[cab_idx].set();
+            azv_spotlight_high[cab_idx].set();
+        }
+        else
+        {
             azv_spotlight_low[cab_idx].reset();
+            azv_spotlight_high[cab_idx].reset();
+        }
+        initClientInputSignal(cab_idx, CTRL_AZV_SPOTLIGHT_LOW,
+            azv_spotlight_low[cab_idx].getState() ? 1.0f : 0.0f);
+        initClientInputSignal(cab_idx, CTRL_AZV_SPOTLIGHT_HIGH,
+            azv_spotlight_high[cab_idx].getState() ? 1.0f : 0.0f);
 
         sand_system->setSandDeliveryOn(auto_control[cab_idx]->sand_ON);
 

@@ -353,8 +353,17 @@ void TEP70::stepControls(double t, double dt)
             vc_inputs.getValue(cab_idx, CTRL_BRAKE_FORCE_SWITCH));
 
         // Автоведение, маневровый режим
-        vc_inputs.getBool(cab_idx, CTRL_AUTOPILOT)
-            ? autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
+        {
+            bool ap_cmd = vc_inputs.getBool(cab_idx, CTRL_AUTOPILOT);
+
+            if (ap_cmd && !autopilot_switcher[cab_idx].getState())
+            {
+                km[cab_idx]->setReversHandlePos(REVERS_FORWARD);
+                initClientInputSignal(cab_idx, CTRL_REVERS_POSITION, REVERS_FORWARD);
+            }
+
+            ap_cmd ? autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
+        }
 
         vc_inputs.getBool(cab_idx, CTRL_SHUNTING_MODE)
             ? shunting_mode_switcher[cab_idx].set() : shunting_mode_switcher[cab_idx].reset();
@@ -430,5 +439,27 @@ void TEP70::stepControls(double t, double dt)
         // Тумблер освещения кабины (собственный)
         vc_inputs.getBool(cab_idx, CTRL_TUMBLER_CABINE_LIGHT)
             ? tumbler_cabine_light[cab_idx].set() : tumbler_cabine_light[cab_idx].reset();
-    }    
+    }
+
+    // При автоведении фиксируем состояние буферных фонарей и подсветки приборов
+    {
+        const size_t shared_cab = vc_inputs.size() - 1;
+
+        for (auto cab_idx : {CAB1, CAB2})
+        {
+            if (autopilot_switcher[cab_idx].getState())
+            {
+                initClientInputSignal(shared_cab, CTRL_AZV_BUFFER_LIGHTS, 1.0f);
+                initClientInputSignal(cab_idx, CTRL_AZV_PANEL_LIGHT, 1.0f);
+                initClientInputSignal(cab_idx, CTRL_GAUGES_LIGHT, 1.0f);
+                initClientInputSignal(cab_idx, CTRL_TUMBLER_BUFFERLIGHT_L, 2.0f);
+                initClientInputSignal(cab_idx, CTRL_TUMBLER_BUFFERLIGHT_R, 2.0f);
+            }
+            else if (autopilot_switcher[1 - cab_idx].getState())
+            {
+                initClientInputSignal(shared_cab, CTRL_AZV_BUFFER_LIGHTS, 1.0f);
+                initClientInputSignal(cab_idx, CTRL_TUMBLER_BUFFERLIGHT_L, 2.0f);
+            }
+        }
+    }
 }
