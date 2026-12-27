@@ -429,9 +429,13 @@ void TEP70::stepControls(double t, double dt)
         }
 
         // Управление блокировкой УБТ-367
-        bool is_lock367_insert = vc_inputs.getBool(cab_idx, CTRL_LOCK_367_INSERTION);
-        brake_lock[cab_idx]->insertLockHandle(is_lock367_insert);
-        brake_lock[cab_idx]->setStateOn(is_lock367_insert);
+        {
+            bool is_lock367_insert = vc_inputs.getBool(cab_idx, CTRL_LOCK_367_INSERTION);
+            brake_lock[cab_idx]->insertLockHandle(is_lock367_insert);
+            brake_lock[cab_idx]->setStateOn(is_lock367_insert);
+            if (!is_lock367_insert && brake_lock[cab_idx]->isLockHandle())
+                initClientInputSignal(cab_idx, CTRL_LOCK_367_INSERTION, 1.0f);
+        }
 
         brake_lock[cab_idx]->setCombineCranePosition(
             vc_inputs.getValue(cab_idx, CTRL_COMBINE_KRAN));
