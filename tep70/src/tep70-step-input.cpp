@@ -459,6 +459,7 @@ void TEP70::stepControls(double t, double dt)
             {
                 initClientInputSignal(shared_cab, CTRL_AZV_BUFFER_LIGHTS, 1.0f);
                 initClientInputSignal(cab_idx, CTRL_TUMBLER_BUFFERLIGHT_L, 2.0f);
+                initClientInputSignal(cab_idx, CTRL_TUMBLER_BUFFERLIGHT_R, 1.0f);
             }
         }
     }
