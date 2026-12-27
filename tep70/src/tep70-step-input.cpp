@@ -374,13 +374,13 @@ void TEP70::stepControls(double t, double dt)
             bool is_key_epk_ON = vc_inputs.getBool(cab_idx, CTRL_KEY_EPK);
 
             if (is_key_epk_ON)
-            {
                 is_epk_insert = true;
-                initClientInputSignal(cab_idx, CTRL_EPK_INSERTION, 1.0f);
-            }
 
             epk[cab_idx]->insertKey(is_epk_insert);
             epk[cab_idx]->setKeyOn(is_key_epk_ON);
+
+            initClientInputSignal(cab_idx, CTRL_EPK_INSERTION,
+                                  epk[cab_idx]->isKey() ? 1.0f : 0.0f);
         }
 
         // Реверсор, штурвал КМ и тормозные краны.
@@ -429,9 +429,13 @@ void TEP70::stepControls(double t, double dt)
         }
 
         // Управление блокировкой УБТ-367
-        bool is_lock367_insert = vc_inputs.getBool(cab_idx, CTRL_LOCK_367_INSERTION);
-        brake_lock[cab_idx]->insertLockHandle(is_lock367_insert);
-        brake_lock[cab_idx]->setStateOn(is_lock367_insert);
+        {
+            bool is_lock367_insert = vc_inputs.getBool(cab_idx, CTRL_LOCK_367_INSERTION);
+            brake_lock[cab_idx]->insertLockHandle(is_lock367_insert);
+            brake_lock[cab_idx]->setStateOn(is_lock367_insert);
+            initClientInputSignal(cab_idx, CTRL_LOCK_367_INSERTION,
+                                  brake_lock[cab_idx]->isLockHandle() ? 1.0f : 0.0f);
+        }
 
         brake_lock[cab_idx]->setCombineCranePosition(
             vc_inputs.getValue(cab_idx, CTRL_COMBINE_KRAN));
