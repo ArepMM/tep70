@@ -358,8 +358,8 @@ void TEP70::stepControls(double t, double dt)
 
             if (ap_cmd && !autopilot_switcher[cab_idx].getState())
             {
-                km[cab_idx]->setReversHandlePos(REVERS_FORWARD);
-                initClientInputSignal(cab_idx, CTRL_REVERS_POSITION, REVERS_FORWARD);
+                km[cab_idx]->setReversHandlePos(RS_FORWARD);
+                initClientInputSignal(cab_idx, CTRL_REVERS_POSITION, RS_FORWARD);
             }
 
             ap_cmd ? autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
