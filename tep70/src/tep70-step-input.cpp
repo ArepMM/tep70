@@ -369,11 +369,19 @@ void TEP70::stepControls(double t, double dt)
             ? shunting_mode_switcher[cab_idx].set() : shunting_mode_switcher[cab_idx].reset();
 
         // ЭПК
-        vc_inputs.getBool(cab_idx, CTRL_EPK_INSERTION)
-            ? epk[cab_idx]->insertKey(true) : epk[cab_idx]->insertKey(false);
+        {
+            bool is_epk_insert = vc_inputs.getBool(cab_idx, CTRL_EPK_INSERTION);
+            bool is_key_epk_ON = vc_inputs.getBool(cab_idx, CTRL_KEY_EPK);
 
-        vc_inputs.getBool(cab_idx, CTRL_KEY_EPK)
-            ? epk[cab_idx]->setKeyOn(true) : epk[cab_idx]->setKeyOn(false);
+            if (is_key_epk_ON)
+            {
+                is_epk_insert = true;
+                initClientInputSignal(cab_idx, CTRL_EPK_INSERTION, 1.0f);
+            }
+
+            epk[cab_idx]->insertKey(is_epk_insert);
+            epk[cab_idx]->setKeyOn(is_key_epk_ON);
+        }
 
         // Реверсор, штурвал КМ и тормозные краны.
         // При активном автоведении клиентское управление не применяем,
