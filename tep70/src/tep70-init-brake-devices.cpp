@@ -148,7 +148,7 @@ void TEP70::initBrakeDevices(double p0, double pBP, double pFL)
 //------------------------------------------------------------------------------
 void TEP70::load_brakes_config(QString path)
 {
-    CfgReader cfg;
+    /*CfgReader cfg;
 
     if (cfg.load(path))
     {
@@ -281,5 +281,5 @@ void TEP70::load_brakes_config(QString path)
         }
         // Не допускаем двух реверсивных рукояток в контроллерах машиниста
         km[CAB1]->allowReversHandle(!(km[CAB2]->isReversHandle()));
-    }
+    }*/
 }
