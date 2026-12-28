@@ -196,7 +196,10 @@ enum
     CTRL_WIPER_REGULATOR_POM      = 301,
 
     /// Маховик ручного тормоза (общий)
-    CTRL_HANDBRAKE                = 302
+    CTRL_HANDBRAKE                = 302,
+
+    /// Поворот рукоятки блокировки 367 (вкл/выкл)
+    CTRL_LOCK_367_STATE           = 303
 };
 
 #endif
