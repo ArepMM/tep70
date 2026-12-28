@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Vehicle>
+		<ModuleDir>tep70</ModuleDir>
+		<Module>tep70</Module>
+		<EmptyMass>129000</EmptyMass>
+		<PayloadMass>800</PayloadMass>
+		<Length>21.7</Length>
+		<WheelDiameter>1.22</WheelDiameter>
+		<MainResist>loco-resist</MainResist>
+		<WheelRailFriction>loco-diesel</WheelRailFriction>
+		<NumAxis>6</NumAxis>
+		<WheelInertia>100.0</WheelInertia>
+		<SoundDir>tep70</SoundDir>
+
+		<ReductorCoeff>3.12</ReductorCoeff>
+		<FuelCapacity>6000</FuelCapacity>
+		<FuelLevel>1.0</FuelLevel>
+
+		<CouplingModule>sa3</CouplingModule>
+		<CouplingConfig>sa3</CouplingConfig>
+
+		<BrakeCraneModule>krm395</BrakeCraneModule>
+		<BrakeCraneConfig>krm395</BrakeCraneConfig>
+
+		<LocoCraneModule>kvt254</LocoCraneModule>
+		<LocoCraneConfig>kvt254</LocoCraneConfig>
+
+		<AirDistModule>vr242</AirDistModule>
+		<AirDistConfig>vr242</AirDistConfig>
+
+		<ElectroAirDistModule>evr305</ElectroAirDistModule>
+		<ElectroAirDistConfig>evr305</ElectroAirDistConfig>
+
+		<CustomModulesDir>tep70</CustomModulesDir>
+		<IOControllerModule>tep70-iocontroller</IOControllerModule>
+		<IOControllerConfig>tep70-iocontroller-cold</IOControllerConfig>
+
+	</Vehicle>
+
+
+	<Cabine>
+		<DriverPos>0.9 9.2 3.3</DriverPos>
+		<DriverDir>0.0</DriverDir>
+	</Cabine>
+
+	<Cabine>
+		<DriverPos>-0.9 -9.2 3.3</DriverPos>
+		<DriverDir>180.0</DriverDir>
+	</Cabine>
+
+
+	<Model>
+		<ModelName>tep70-0545/tep70-0545.gltf</ModelName>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/SA-3_loco_TEP70_fwd.gltf</ModelName>
+		<ModelShift>0.0 10.85 1.05</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/SA-3_loco_TEP70_bwd.gltf</ModelName>
+		<ModelShift>0.0 -10.85 1.05</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_R_fwd.gltf</ModelName>
+		<ModelShift>-0.30 10.6 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/Hose369a_loco_TEP70_BP_fixL_R_bwd.gltf</ModelName>
+		<ModelShift>0.30 -10.6 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_FL_fixL_L_fwd.gltf</ModelName>
+		<ModelShift>-0.46 10.55 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_FL_fixL_L_bwd.gltf</ModelName>
+		<ModelShift>0.46 -10.55 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_BC_fixL_R_fwd.gltf</ModelName>
+		<ModelShift>0.46 10.60 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>tep70-details/HoseR17_loco_TEP70_BC_fixL_R_bwd.gltf</ModelName>
+		<ModelShift>-0.46 -10.60 0.69</ModelShift>
+		<AnimationsConfigDir>tep70-0212</AnimationsConfigDir>
+	</Model>
+
+</Config>
