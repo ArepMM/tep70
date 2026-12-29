@@ -28,6 +28,8 @@ xcopy /E /Y ..\cfg\vehicles\%ADDON_NAME%\*.* %PKG_DIR%\%DIR_NAME%\cfg\vehicles\%
 rem Копируем ресурсы
 xcopy /E /Y ..\data\animations\%ADDON_NAME%-0212\*.* %PKG_DIR%\%DIR_NAME%\data\animations\%ADDON_NAME%-0212
 xcopy /E /Y ..\data\models_ktx\%ADDON_NAME%-0212\*.* %PKG_DIR%\%DIR_NAME%\data\models\%ADDON_NAME%-0212
+xcopy /E /Y ..\data\models_ktx\%ADDON_NAME%-0545\*.* %PKG_DIR%\%DIR_NAME%\data\models\%ADDON_NAME%-0545
+xcopy /E /Y ..\data\models_ktx\%ADDON_NAME%-0555\*.* %PKG_DIR%\%DIR_NAME%\data\models\%ADDON_NAME%-0555
 xcopy /E /Y ..\data\models_ktx\%ADDON_NAME%-details\*.* %PKG_DIR%\%DIR_NAME%\data\models\%ADDON_NAME%-details
 xcopy /E /Y ..\data\sounds\%ADDON_NAME%\*.* %PKG_DIR%\%DIR_NAME%\data\sounds\%ADDON_NAME%
 

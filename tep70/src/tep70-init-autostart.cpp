@@ -207,6 +207,7 @@ bool TEP70::initAutostopProgram(int cab_autostop_request)
     // Это необходимо для работы цепи прокачки масла после остановки
     // дизеля и для снятия блокировки реверсивного вала
     km[autostart_cab]->setPosition(MS_POS_0);
+    initClientInputSignal(autostart_cab, CTRL_KM_MAIN_POSITION, km[autostart_cab]->getPositionNumber());
 
     // Восстанавливаем состояние органов управления, сохранённое перед автостартом
     if (autostart_state_saved[autostart_cab])
