@@ -210,7 +210,7 @@ private:
 
     void load_config(CfgReader &cfg) override;
 
-    void stepKeysControl(double t, double dt) override;
+    void stepDiscrete(double t, double dt) override;
 
 private slots:
 

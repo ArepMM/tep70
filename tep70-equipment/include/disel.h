@@ -14,7 +14,7 @@ public:
 
     ~Disel();
 
-    void step(double t, double dt);
+    void step(double t, double dt) override;
 
     /// Задать расход масла от электрического маслопрокачивающего насоса (ЭМН)
     void setQ_emn(double Q_emn);

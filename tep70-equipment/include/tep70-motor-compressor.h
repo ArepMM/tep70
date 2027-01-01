@@ -14,7 +14,7 @@ public:
 
     ~TEP70MotorCompressor();
 
-    virtual void step(double t, double dt);
+    virtual void step(double t, double dt) override;
 
     void setKontaktorState(size_t i, bool state);
 
@@ -32,7 +32,7 @@ private:
     /// Контакторы пускового реостата
     std::vector<bool>               kontaktor_step;
 
-    void load_config(CfgReader &cfg);
+    void load_config(CfgReader &cfg) override;
 };
 
 #endif // TEP70_MOTOR_COMPRESSOR_H

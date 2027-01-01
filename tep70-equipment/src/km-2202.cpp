@@ -372,10 +372,9 @@ void ControllerKM2202::load_config(CfgReader &cfg)
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void ControllerKM2202::stepKeysControl(double t, double dt)
+void ControllerKM2202::stepDiscrete(double t, double dt)
 {
-    // Клавиатурное управление КМ переведено на IOController.
-    // Таймеры оставлены как резерв для плавного поворота валов.
+    // Таймеры для плавного поворота валов.
     main_shaft_timer.step(t, dt);
     revers_shaft_timer.step(t, dt);
 }

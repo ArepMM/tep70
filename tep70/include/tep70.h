@@ -106,80 +106,80 @@ private:
     OperatingRod* oper_rod_bwd = nullptr;
 
     /// АЗВ "Компрессор" (АВ 9)
-    TriggerControl  azv_motor_compressor;
+    Trigger  azv_motor_compressor;
 
     /// АЗВ "Освещение буферных огней"
-    TriggerControl  azv_buffer_lights;
+    Trigger  azv_buffer_lights;
 
     /// АЗВ "Цепи управления"
-    TriggerControl  azv_control_circuit;
+    Trigger  azv_control_circuit;
 
     /// АЗВ "Освещение дизеля"
-    TriggerControl  azv_disel_light;
+    Trigger  azv_disel_light;
 
     /// АЗВ "Питание ЭПК (-)"
-    TriggerControl  azv_epk_power_minus;
+    Trigger  azv_epk_power_minus;
 
     /// АЗВ "Питание ЭПК (+)"
-    TriggerControl  azv_epk_power_plus;
+    Trigger  azv_epk_power_plus;
 
     /// АЗВ "Пожарная сигнализация"
-    TriggerControl  azv_fire_alarm;
+    Trigger  azv_fire_alarm;
 
     /// АЗВ "Топливный насос" (ВВК)
-    TriggerControl  azv_fuel_pump_vvk;
+    Trigger  azv_fuel_pump_vvk;
 
     /// АЗВ "Отопление"
-    TriggerControl  azv_heater;
+    Trigger  azv_heater;
 
     /// АЗВ "Розетки (1)"
-    TriggerControl  azv_sockets_power;
+    Trigger  azv_sockets_power;
 
     /// АЗВ "Розетки (2)"
-    TriggerControl  azv_gauges_power;
+    Trigger  azv_gauges_power;
 
     /// АЗВ "Освещение тележек"
-    TriggerControl  azv_trolleys_light;
+    Trigger  azv_trolleys_light;
 
     /// АЗВ "Освещение ВВК"
-    TriggerControl  azv_vvk_light;
+    Trigger  azv_vvk_light;
 
     /// АЗВ "Освещение осмотра дизеля"
-    TriggerControl  azv_watch_disel_light;
+    Trigger  azv_watch_disel_light;
 
     /// Органы управления панели ВВК
     /// Тумблер ЭДТ (электродинамический тормоз)
-    TriggerControl  edt_tumbler;
+    Trigger  edt_tumbler;
 
     /// Тумблер шунтировки
-    TriggerControl  shunting_tumbler;
+    Trigger  shunting_tumbler;
 
     /// Тумблер ручной подкачки топлива
-    TriggerControl  manual_fuel_pumping;
+    Trigger  manual_fuel_pumping;
 
     /// Тумблер резервного топливного насоса
-    TriggerControl  reserved_fuel_pump;
+    Trigger  reserved_fuel_pump;
 
     /// Тумблер автостопа
-    TriggerControl  autostop_tumbler;
+    Trigger  autostop_tumbler;
 
     /// Тумблер контроля сопротивления изоляции
-    TriggerControl  isolation_check;
+    Trigger  isolation_check;
 
     /// Переключатель обнаружения заземления (20 позиций)
-    SwitcherControl found_ground_switch;
+    Switcher found_ground_switch;
 
     /// Кнопка возврата реле земли
-    TriggerControl  ground_relay_button;
+    Trigger  ground_relay_button;
 
     /// Кнопка удержания питания топливного насоса
-    TriggerControl  keep_fuel_pump_button;
+    Trigger  keep_fuel_pump_button;
 
     /// Кнопка регулировки напряжения минус
-    TriggerControl  v_minus_button;
+    Trigger  v_minus_button;
 
     /// Кнопка регулировки напряжения плюс
-    TriggerControl  v_plus_button;
+    Trigger  v_plus_button;
 
     enum
     {
@@ -192,116 +192,116 @@ private:
     };
 
     /// АЗВ "Освещение кабины" (АВ 26)
-    TriggerControl  azv_cabine_light[CABS_NUM];
+    Trigger  azv_cabine_light[CABS_NUM];
 
     /// АЗВ "Освещение пульта" (АВ 25)
-    TriggerControl  azv_panel_light[CABS_NUM];
+    Trigger  azv_panel_light[CABS_NUM];
 
     /// АЗВ "Управление общее" (АВ 2)
-    TriggerControl  azv_common_control[CABS_NUM];
+    Trigger  azv_common_control[CABS_NUM];
 
     /// АЗВ "Управление тепловозом" (АВ 1)
-    TriggerControl  azv_upr_tepl[CABS_NUM];
+    Trigger  azv_upr_tepl[CABS_NUM];
 
     /// АЗВ "Топливный насос" (АВ 4)
-    TriggerControl  azv_fuel_pump[CABS_NUM];
+    Trigger  azv_fuel_pump[CABS_NUM];
 
     /// АЗВ "ЭДТ" (АВ 7)
-    TriggerControl  azv_edt_on[CABS_NUM];
+    Trigger  azv_edt_on[CABS_NUM];
 
     /// АЗВ "ЭПТ" (АВ 19)
-    TriggerControl  azv_ept_on[CABS_NUM];
+    Trigger  azv_ept_on[CABS_NUM];
 
     /// АЗВ "ЭПТ питание" (АВ 18)
-    TriggerControl  azv_ept_power[CABS_NUM];
+    Trigger  azv_ept_power[CABS_NUM];
 
     /// АЗВ "Прожектор тускло" (АВ 23)
-    TriggerControl  azv_spotlight_low[CABS_NUM];
+    Trigger  azv_spotlight_low[CABS_NUM];
 
     /// АЗВ "Прожектор ярко" (АВ 24)
-    TriggerControl  azv_spotlight_high[CABS_NUM];
+    Trigger  azv_spotlight_high[CABS_NUM];
 
     /// Тумблер "Ослабление поля I ступени руч./авт." (Тб 1)
-    SwitcherControl tumbler_field_weak1[CABS_NUM];
+    Switcher tumbler_field_weak1[CABS_NUM];
 
     /// Тумблер "Ослабление поля II ступени руч./авт." (Тб 2)
-    SwitcherControl tumbler_field_weak2[CABS_NUM];
+    Switcher tumbler_field_weak2[CABS_NUM];
 
     /// Тумблер "Управление жалюзи воды руч./авт." (Тб 8)
-    SwitcherControl tumbler_water_zaluzi[CABS_NUM];
+    Switcher tumbler_water_zaluzi[CABS_NUM];
 
     /// Тумблер "Управление жалюзи масла руч./авт." (Тб 9)
-    SwitcherControl tumbler_oil_zaluzi[CABS_NUM];
+    Switcher tumbler_oil_zaluzi[CABS_NUM];
 
     /// Тумблер "Напряжение ЦУ / Напряжение ЭПТ" (Тб 15)
-    TriggerControl  tumbler_voltage[CABS_NUM];
+    Trigger  tumbler_voltage[CABS_NUM];
 
     /// Тумблер "Аварийная остановка дизеля" (Тб 6)
-    TriggerControl  tumbler_disel_stop[CABS_NUM];
+    Trigger  tumbler_disel_stop[CABS_NUM];
 
     /// Тумблер "Буферный фонарь левый" (Тб 35)
-    SwitcherControl tumbler_bufferliht_L[CABS_NUM];
+    Switcher tumbler_bufferliht_L[CABS_NUM];
 
     /// Тумблер "Буферный фонарь правый" (Тб 36)
-    SwitcherControl tumbler_bufferliht_R[CABS_NUM];
+    Switcher tumbler_bufferliht_R[CABS_NUM];
 
     /// Тумблер "Номерные знаки" (Тб 37)
-    TriggerControl tumbler_number_light[CABS_NUM];
+    Trigger tumbler_number_light[CABS_NUM];
 
     /// Тумблер "Подсветка пульта помощника"
-    TriggerControl tumbler_panel_pom_light[CABS_NUM];
+    Trigger tumbler_panel_pom_light[CABS_NUM];
 
     /// Тумблер "Резервный свет"
-    TriggerControl tumbler_reserve_light[CABS_NUM];
+    Trigger tumbler_reserve_light[CABS_NUM];
 
     /// Тумблер "Калорифер кабины"
-    TriggerControl tumbler_cab_heater[CABS_NUM];
+    Trigger tumbler_cab_heater[CABS_NUM];
 
     /// Тумблер "Вентилятор кабины"
-    TriggerControl tumbler_cab_fan[CABS_NUM];
+    Trigger tumbler_cab_fan[CABS_NUM];
 
     /// Кнопка "Пуск дизеля" (Кн 3)
-    TriggerControl  button_disel_start[CABS_NUM];
+    Trigger  button_disel_start[CABS_NUM];
 
     /// Кнопка "Отпуск тормозов" (Кн 17)
-    TriggerControl  button_brake_release[CABS_NUM];
+    Trigger  button_brake_release[CABS_NUM];
 
     /// Кнопка "Свисток" (Кн 7)
-    TriggerControl  button_svistok[CABS_NUM];
+    Trigger  button_svistok[CABS_NUM];
 
     /// Кнопка "Тифон" (Кн 6)
-    TriggerControl  button_tifon[CABS_NUM];
+    Trigger  button_tifon[CABS_NUM];
 
     /// Кнопка "Свисток" (пульт помощника)
-    TriggerControl  button_svistok_pom[CABS_NUM];
+    Trigger  button_svistok_pom[CABS_NUM];
 
     /// Кнопка "Тифон" (пульт помощника)
-    TriggerControl  button_tifon_pom[CABS_NUM];
+    Trigger  button_tifon_pom[CABS_NUM];
 
     /// Кнопка "Пескоподача"
-    TriggerControl  button_sand[CABS_NUM];
+    Trigger  button_sand[CABS_NUM];
 
     /// Тумблер ПСС (декоративный, не влияет на схему)
-    TriggerControl  tumbler_pss[CABS_NUM];
+    Trigger  tumbler_pss[CABS_NUM];
 
     /// Тумблеры пульта
-    TriggerControl  tumbler_gauges_power[CABS_NUM];
-    TriggerControl  tumbler_radio_kv[CABS_NUM];
-    TriggerControl  tumbler_radio_ukv[CABS_NUM];
-    TriggerControl  tumbler_alsn_freq[CABS_NUM];
+    Trigger  tumbler_gauges_power[CABS_NUM];
+    Trigger  tumbler_radio_kv[CABS_NUM];
+    Trigger  tumbler_radio_ukv[CABS_NUM];
+    Trigger  tumbler_alsn_freq[CABS_NUM];
 
     /// Кнопки пульта
-    TriggerControl  button_maneuver[CABS_NUM];
-    TriggerControl  button_svistok_maneuver[CABS_NUM];
+    Trigger  button_maneuver[CABS_NUM];
+    Trigger  button_svistok_maneuver[CABS_NUM];
 
     /// Кнопки новые
-    TriggerControl  button_call_driver_assistant[CABS_NUM];
-    TriggerControl  button_check_edt[CABS_NUM];
-    TriggerControl  button_check_fire_alarm[CABS_NUM];
-    TriggerControl  button_find_troubles[CABS_NUM];
-    TriggerControl  reset_set_protections[CABS_NUM];
-    TriggerControl  button_empty1[CABS_NUM];
-    TriggerControl  button_empty2[CABS_NUM];
+    Trigger  button_call_driver_assistant[CABS_NUM];
+    Trigger  button_check_edt[CABS_NUM];
+    Trigger  button_check_fire_alarm[CABS_NUM];
+    Trigger  button_find_troubles[CABS_NUM];
+    Trigger  reset_set_protections[CABS_NUM];
+    Trigger  button_empty1[CABS_NUM];
+    Trigger  button_empty2[CABS_NUM];
 
     enum
     {
@@ -312,10 +312,10 @@ private:
     };
 
     /// Рукоятки бдительности
-    TriggerControl rb[CABS_NUM][NUM_RB];
+    Trigger rb[CABS_NUM][NUM_RB];
 
     /// Переключатель тормозного усилия
-    SwitcherControl brake_force_switch[CABS_NUM];    
+    Switcher brake_force_switch[CABS_NUM];
 
     /// Контроллер машиниста
     ControllerKM2202*   km[CABS_NUM] = {nullptr, nullptr};
@@ -604,7 +604,7 @@ private:
     };
 
     /// Тумблеры отключателей тяговых двигателей (ОМ1-ОМ6)
-    TriggerControl  tumbler_om[NUM_MOTORS];
+    Trigger  tumbler_om[NUM_MOTORS];
 
     /// Переключатели ВВК
     enum
@@ -618,7 +618,7 @@ private:
         VVK_SW_NUM
     };
 
-    TriggerControl  vvk_sw[VVK_SW_NUM];
+    Trigger  vvk_sw[VVK_SW_NUM];
 
     /// Контактные группы КБ1
     LogicRelay *KB1_switch = nullptr;
@@ -657,23 +657,23 @@ private:
     };
 
     /// Тумблер числа тепловозов
-    TriggerControl  tumbler_loco_count;
+    Trigger  tumbler_loco_count;
 
     /// Рубильник аккумуляторной батареи
-    TriggerControl  accum_switch;
+    Trigger  accum_switch;
 
     /// Ручки дверей кабин
-    TriggerControl  cabine1_door_handle;
-    TriggerControl  cabine2_door_handle;
+    Trigger  cabine1_door_handle;
+    Trigger  cabine2_door_handle;
 
     /// Тумблер отопления кабины
-    TriggerControl  tumbler_heater[CABS_NUM];
+    Trigger  tumbler_heater[CABS_NUM];
 
     /// АЗВ вентиляции кабины
-    TriggerControl  azv_ventilation[CABS_NUM];
+    Trigger  azv_ventilation[CABS_NUM];
 
     /// Тумблер освещения кабины (собственный, независимо от АЗВ)
-    TriggerControl  tumbler_cabine_light[CABS_NUM];
+    Trigger  tumbler_cabine_light[CABS_NUM];
 
     // --- Охлаждение ---
     /// Гидропривод вентилятора горячего контура
@@ -1251,7 +1251,7 @@ private:
     /// Счётчик тиков ожидания завершения прокачки масла (страховка от зависания)
     int stop_wait_ticks = 0;
 
-    TriggerControl autopilot_switcher[CABS_NUM];
+    Trigger autopilot_switcher[CABS_NUM];
 
     tep70_control_t *auto_control[CABS_NUM] = {nullptr, nullptr};
 
@@ -1338,7 +1338,7 @@ private:
 
     void OffAutopilot() override;
 
-    TriggerControl shunting_mode_switcher[CABS_NUM];
+    Trigger shunting_mode_switcher[CABS_NUM];
 
 void stepCommonControls(double t, double dt);
 

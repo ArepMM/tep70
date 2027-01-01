@@ -132,8 +132,6 @@ void TEP70::stepCommonControls(double t, double dt)
     {
         vc_inputs.getBool(shared_cab, CTRL_VVK_PA1 + i)
             ? vvk_sw[i].set() : vvk_sw[i].reset();
-
-        vvk_sw[i].step(t, dt);
     }
 
     // Тумблер числа тепловозов
