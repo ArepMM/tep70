@@ -13,7 +13,10 @@
 		<Description>Включение освещения кабины</Description>
 		<Type>Toggle</Type>
 		<value1>1</value1>
-		<value2>1</value2>		
+		<value2>1</value2>
+		<KeyName>KEY_K</KeyName>
+		<KeyModOnName>Alt</KeyModOnName>
+		<KeyModOffName>Alt</KeyModOffName>
 		<ObjectNameCab1>Cab1_AZV_cabine_light</ObjectNameCab1>
 		<ObjectNameCab2>Cab2_AZV_cabine_light</ObjectNameCab2>
 	</Control>
